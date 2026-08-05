@@ -1,0 +1,56 @@
+const Bell = (props: { className?: string, color?: string }) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      className={props.className}
+    >
+      <g
+        fill="none"
+        stroke={props.color || "currentColor"}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+      >
+        <path strokeDasharray={4} d="M12 3v2">
+          <animate
+            fill="freeze"
+            attributeName="stroke-dashoffset"
+            dur="0.2s"
+            values="4;0"
+          ></animate>
+        </path>
+        <path
+          strokeDasharray={30}
+          strokeDashoffset={30}
+          d="M12 5c-3.31 0 -6 2.69 -6 6l0 6c-1 0 -2 1 -2 2h8M12 5c3.31 0 6 2.69 6 6l0 6c1 0 2 1 2 2h-8"
+        >
+          <animate
+            fill="freeze"
+            attributeName="stroke-dashoffset"
+            begin="0.2s"
+            dur="0.4s"
+            to={0}
+          ></animate>
+        </path>
+        <path
+          strokeDasharray={10}
+          strokeDashoffset={10}
+          d="M10 20c0 1.1 0.9 2 2 2c1.1 0 2 -0.9 2 -2"
+        >
+          <animate
+            fill="freeze"
+            attributeName="stroke-dashoffset"
+            begin="0.7s"
+            dur="0.2s"
+            to={0}
+          ></animate>
+        </path>
+      </g>
+    </svg>
+  );
+};
+
+export default Bell;
