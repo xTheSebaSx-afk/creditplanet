@@ -1,8 +1,8 @@
-import React from 'react'
-
 function Categorias() {
   return (
-    <div>Categorias</div>
+    <div>
+      <h2 className="text-xl">Categorias</h2>
+    </div>
   )
 }
 

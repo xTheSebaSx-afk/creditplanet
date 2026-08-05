@@ -1,8 +1,8 @@
-import React from 'react'
-
 function Presupuesto() {
   return (
-    <div>Presupuesto</div>
+    <div>
+      <h2 className="text-xl">Presupuesto</h2>
+    </div>
   )
 }
 

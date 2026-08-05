@@ -1,8 +1,8 @@
-import React from 'react'
-
 function Reportes() {
   return (
-    <div>Reportes</div>
+    <div>
+      <h2 className="text-xl">Reportes</h2>
+    </div>
   )
 }
 

@@ -1,5 +1,3 @@
-import React from "react";
-
 const ArrowDown = (props: { className?: string, color?: string }) => {
   return (
     <svg

@@ -1,8 +1,8 @@
-import React from 'react'
-
 function Movimientos() {
   return (
-    <div>Movimientos</div>
+    <div>
+      <h2 className="text-xl">Movimientos</h2>
+    </div>
   )
 }
 
