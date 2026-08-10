@@ -2,7 +2,7 @@ import { type ComponentType } from "react";
 import ArrowDown from "../../assets/arrowDown";
 import Bell from "../../assets/bell";
 import Logo from "../../assets/logo";
-import { NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet } from "react-router-dom";
 import Home from "../../assets/home";
 import Card from "../../assets/card";
 import Changes from "../../assets/changes";
@@ -14,16 +14,16 @@ import File from "../../assets/file";
 
 const UserIcon = () => {
   return (
-    <div className="flex items-center gap-2">
-      <Bell className="size-7" color="#2057bb" />
+    <div className="flex items-center gap-2 md:grow-0 grow md:w-auto w-1/5">
+      <Bell className="md:size-7 size-5" color="#2057bb" />
       <div className="rounded-full">
-        <img src="/user.png" alt="user" className="size-13" />
+        <img src="/user.png" alt="user" className="md:size-13 size-10" />
       </div>
       <div className="md:block hidden">
         <span className="">Nombre de usuario</span>
         <p className="text-[#8f949f]">Miembro</p>
       </div>
-      <div className="rounded-full ml-2">
+      <div className="rounded-full">
         <ArrowDown className="size-4" />
       </div>
     </div>
@@ -32,14 +32,18 @@ const UserIcon = () => {
 
 const Header = () => {
   return (
-    <header className="flex justify-between items-center h-20 w-full border-b-[#dee6f6] border-b-2 bg-[#eff2fb] px-4">
-      <Logo
-        className="md:w-50 md:block hidden"
-        color1="#05060d"
-        color2="#05060d"
-      />
-      <Planet className="size-20 md:hidden block" />
-      <NavBar className="flex flex-row items-center md:hidden w-max m-auto" />
+    <header className="flex justify-between items-center h-20 w-full border-b-[#dee6f6] border-b-2 bg-[#eff2fb] px-4 ">
+      <Link to="/">
+        <Logo
+          className="md:w-50 md:block hidden"
+          color1="#05060d"
+          color2="#05060d"
+        />
+      </Link>
+      <Link to="/" className="w-1/8 md:hidden block grow">
+        <Planet className="" />
+      </Link>
+      <NavBar className="flex flex-row items-center md:hidden" className2="grow" />
       <UserIcon />
     </header>
   );
@@ -80,7 +84,7 @@ const NavItem = ({
   );
 };
 
-const NavBar = (props: { className?: string }) => {
+const NavBar = (props: { className?: string, className2?: string }) => {
   const items = [
     {
       name: "Inicio",
@@ -120,7 +124,7 @@ const NavBar = (props: { className?: string }) => {
   ];
 
   return (
-    <nav className="bg-[#eff2fb] md:w-1/5 md:max-w-80 md:border-r border-[#e6edfa] overflow-y-auto">
+    <nav className={"bg-[#eff2fb] md:w-1/5 md:max-w-80 md:border-r border-[#e6edfa] overflow-y-auto overflow-x-auto" + props.className2}>
       <ul className={"p-2 " + props.className}>
         {items.map((item) => (
           <li
@@ -148,10 +152,12 @@ const Main = () => {
 
 function DashLayout() {
   return (
-    <div className="h-screen flex flex-col">
-      <Header />
-      <Main />
-    </div>
+    <>
+      <div className="h-screen flex flex-col">
+        <Header />
+        <Main />
+      </div>
+    </>
   );
 }
 

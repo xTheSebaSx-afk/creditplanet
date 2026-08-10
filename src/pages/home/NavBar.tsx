@@ -63,23 +63,20 @@ function NavBar() {
         <li className="md:block hidden">
           <ul className="flex gap-2">
             <li>
-              <Button
-                className="transition-all duration-300 hover:scale-105"
-                type="secondary"
-                text="Iniciar sesión"
-                link="/login"
-              />
+              <Button type="secondary" text="Iniciar sesión" link="/login" />
             </li>
             <li>
-              <button className="transition-all duration-300 hover:scale-105 bg-[#2563EB] text-white rounded-lg">
-                <Link to="/" className="block px-4 py-2">
-                  Comenzar
-                </Link>
-              </button>
+              <Button type="primary" text="Registrarse" link="/registro" />
             </li>
           </ul>
         </li>
-        <button className="cursor-pointer" onClick={() => manageClick()}>
+        <Button
+          className="md:hidden block"
+          type="secondary"
+          text="Iniciar sesión"
+          link="/login"
+        />
+        <button className="cursor-pointer ml-2" onClick={() => manageClick()}>
           <MenuBar className="md:hidden size-10 block" />
         </button>
         {open && <Menu />}

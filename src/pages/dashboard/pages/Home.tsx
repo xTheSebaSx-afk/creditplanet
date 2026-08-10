@@ -4,7 +4,15 @@ import ExpensesChart from "../../../components/UI/ExpensesChart";
 import { Link } from "react-router-dom";
 import Waller from "../../../assets/wallet";
 
-const Card = ({ amount, title }: { amount: number; title: string }) => {
+const Card = ({
+  amount,
+  title,
+  percentage,
+}: {
+  amount: number;
+  title: string;
+  percentage: number;
+}) => {
   const formatted = new Intl.NumberFormat("es-PE", {
     style: "currency",
     currency: "PEN",
@@ -16,7 +24,12 @@ const Card = ({ amount, title }: { amount: number; title: string }) => {
     >
       <article>
         <p>{title}</p>
-        <span className="font-bold text-xl">{formatted}</span>
+        <div>
+          <span className="font-medium text-xl">{formatted}</span>
+          <p className={percentage > 0 ? "text-green-500" : "text-red-500"}>
+            {percentage > 0 ? "+" : "-"} {Math.abs(percentage).toFixed(2)}%
+          </p>
+        </div>
       </article>
     </li>
   );
@@ -130,7 +143,7 @@ const Presupuesto = ({ data }: { data: Presupuesto[] }) => {
   const [presupuestoToShow, setPresupuestoToShow] = useState(data);
 
   useEffect(() => {
-    const presupuestoToShow = data.slice(0, 3);
+    const presupuestoToShow = data.slice(0, 4);
     setPresupuestoToShow(presupuestoToShow);
   }, [data]);
 
@@ -345,10 +358,10 @@ function Home() {
       </div>
       <div className="my-4">
         <ul className="flex w-full justify-between gap-4 flex-wrap">
-          <Card amount={total} title="Saldo total" />
-          <Card amount={-10} title="Gastos" />
-          <Card amount={10} title="Ingresos" />
-          <Card amount={10} title="Ahorros" />
+          <Card amount={total} title="Saldo total" percentage={10} />
+          <Card amount={-10} title="Gastos" percentage={-10} />
+          <Card amount={10} title="Ingresos" percentage={24} />
+          <Card amount={10} title="Ahorros" percentage={50} />
         </ul>
       </div>
       <div className="sm:grid flex flex-wrap sm:grid-cols-2 sm:grid-rows-2 gap-4">

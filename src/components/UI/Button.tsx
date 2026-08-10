@@ -31,7 +31,7 @@ function Button({ text, type, className = "", link, onClick }: ButtonProps) {
 
   if (link) {
     return (
-      <Link to={link} className={style} onClick={onClick}>
+      <Link to={link} className={style}>
         {text}
       </Link>
     );

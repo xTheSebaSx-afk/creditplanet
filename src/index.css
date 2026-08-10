@@ -7,6 +7,28 @@
 
 }
 
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+/* Fondo */
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Barra */
+::-webkit-scrollbar-thumb {
+  background: #d5dbea;
+  border-radius: 999px;
+}
+
+/* Cuando pasas el mouse */
+::-webkit-scrollbar-thumb:hover {
+  background: #b8c1d6;
+}
+
 html {
   scroll-behavior: smooth;
 }
