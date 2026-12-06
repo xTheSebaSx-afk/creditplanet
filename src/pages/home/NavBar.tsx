@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
-import Logo from "../../assets/logo.tsx";
 import { useState } from "react";
-import MenuBar from "../../assets/menu.tsx";
-import Button from "../../components/UI/Button.tsx";
+import { Logo, Menu as MenuIcon } from "@/assets/icons";
+import Button from "@/components/UI/Button.tsx";
 
 const Menu = () => {
   return (
@@ -77,7 +76,7 @@ function NavBar() {
           link="/login"
         />
         <button className="cursor-pointer ml-2" onClick={() => manageClick()}>
-          <MenuBar className="md:hidden size-10 block" />
+          <MenuIcon className="md:hidden size-10 block" />
         </button>
         {open && <Menu />}
       </ul>

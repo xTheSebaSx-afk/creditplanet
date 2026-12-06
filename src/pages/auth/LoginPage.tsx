@@ -1,7 +1,9 @@
 import { useEffect, useState, type JSX, type SubmitEvent } from "react";
-import Mail from "../../assets/mail";
-import Lock from "../../assets/lock";
-import Button from "../../components/UI/Button";
+import {
+  Mail,
+  Lock
+} from "@/assets/icons";
+import Button from "@/components/UI/Button";
 import { Link, useNavigate } from "react-router-dom";
 
 const manageForm = (e: SubmitEvent<HTMLFormElement>) => {

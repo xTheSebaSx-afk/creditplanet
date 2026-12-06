@@ -1,5 +1,5 @@
-import Check from "../../assets/check.tsx";
-import Button from "../../components/UI/Button.tsx";
+import { Check } from "@/assets/icons";
+import Button from "@/components/UI/Button.tsx";
 
 function Header() {
   return (

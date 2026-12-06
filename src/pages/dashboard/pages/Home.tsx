@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import ArrowDown from "../../../assets/arrowDown";
-import ExpensesChart from "../../../components/UI/ExpensesChart";
+import { ArrowDown, Wallet } from "@/assets/icons";
+import ExpensesChart from "@/components/UI/ExpensesChart";
 import { Link } from "react-router-dom";
-import Waller from "../../../assets/wallet";
 
 const Card = ({
   amount,
@@ -110,7 +109,7 @@ const PresupuestoItem = ({ data }: { data: Presupuesto }) => {
     <div className="flex justify-between items-center border border-[#eceff6] rounded-xl p-3 my-3">
       <div className="mr-2">
         <div className="rounded-full bg-[#edefff] flex items-center p-2">
-          <Waller className="size-5 md:size-6" color="#0caa69" />
+          <Wallet className="size-5 md:size-6" color="#0caa69" />
         </div>
       </div>
       <div className="flex w-full flex-col">
@@ -272,7 +271,7 @@ const TransactionItem = ({ data }: { data: Transaction }) => {
     <div className="flex justify-between items-center my-3">
       <div className="flex items-center gap-2">
         <div className="rounded-full bg-[#edefff] flex items-center p-2">
-          <Waller className="size-5 md:size-6" color="#0caa69" />
+          <Wallet className="size-5 md:size-6" color="#0caa69" />
         </div>
         <div>
           <p className="font-semibold">{data.description}</p>

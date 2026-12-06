@@ -1,17 +1,19 @@
 import { Link } from "react-router-dom";
-import Bank from "../../assets/bank";
-import Bar from "../../assets/bar";
-import File from "../../assets/file";
-import Lock from "../../assets/lock";
-import Mobile from "../../assets/mobile";
-import People from "../../assets/people";
-import PieChat from "../../assets/pieChart";
-import Stat from "../../assets/stat";
-import Verify from "../../assets/verify";
-import User from "../../assets/user";
-import Radio from "../../assets/radio";
-import StatLine from "../../assets/statLine";
-import Button from "../../components/UI/Button";
+import {
+  Bank,
+  Bar,
+  File,
+  Lock,
+  Mobile,
+  People,
+  PieChart,
+  Radio,
+  Stat,
+  StatLine,
+  User,
+  Verify,
+} from "@/assets/icons";
+import Button from "@/components/UI/Button";
 import type { JSX } from "react";
 
 const StatCard = ({
@@ -108,7 +110,7 @@ const Details = () => {
         "Visualiza de un vistaso tus ingresos, gastos y presupuestos en tiempo real",
     },
     {
-      icon: <PieChat className="size-10 md:size-12 m-5" />,
+      icon: <PieChart className="size-10 md:size-12 m-5" />,
       title: "Presupuestos",
       subtitle:
         "Define límites diarios o mensuales y mantén tus finanzas bajo control.",

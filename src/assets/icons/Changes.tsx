@@ -1,15 +1,21 @@
-const Changes = (props: { className?: string; color?: string }) => {
+import type { SVGProps } from "react";
+
+function Changes({
+  color = "currentColor",
+  ...props
+}: SVGProps<SVGSVGElement>) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width="1em"
       height="1em"
       viewBox="0 0 48 48"
-      className={props.className}
+      aria-hidden="true"
+      {...props}
     >
       <g
         fill="none"
-        stroke={props.color || "currentColor"}
+        stroke={color}
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={4}

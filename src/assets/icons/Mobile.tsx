@@ -1,11 +1,14 @@
-const Mobile = (props: { className?: string; color?: string }) => {
-  const color = props.color ?? "#7351e2"
+import type { SVGProps } from "react";
 
+function Mobile({
+  color = "currentColor",
+  ...props
+}: SVGProps<SVGSVGElement>) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1280" viewBox="-256 0 1280 1280" className={props.className}>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="-256 0 1280 1280" aria-hidden="true" {...props}>
       <path fill={color} d="M464 1152q0-33-23.5-56.5T384 1072t-56.5 23.5T304 1152t23.5 56.5T384 1232t56.5-23.5T464 1152m208-160V288q0-13-9.5-22.5T640 256H128q-13 0-22.5 9.5T96 288v704q0 13 9.5 22.5t22.5 9.5h512q13 0 22.5-9.5T672 992M480 144q0-16-16-16H304q-16 0-16 16t16 16h160q16 0 16-16m288-16v1024q0 52-38 90t-90 38H128q-52 0-90-38t-38-90V128q0-52 38-90t90-38h512q52 0 90 38t38 90"></path>
     </svg>
-  )
+  );
 }
 
-export default Mobile
+export default Mobile;

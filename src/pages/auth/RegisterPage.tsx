@@ -1,11 +1,8 @@
 import { useEffect, useState, type JSX, type SubmitEvent } from "react";
-import Mail from "../../assets/mail";
-import Lock from "../../assets/lock";
-import Button from "../../components/UI/Button";
+import type { RegisterFormData } from "../../types/auth.types";
+import { Cake, Lock, Mail, People, User } from "@/assets/icons";
+import Button from "@/components/UI/Button";
 import { Link, useNavigate } from "react-router-dom";
-import Cake from "../../assets/cake";
-import People from "../../assets/people";
-import User from "../../assets/user";
 
 const FormInput = ({
   label,
@@ -48,28 +45,35 @@ const FormInput = ({
   );
 };
 
+const initialFormData: RegisterFormData = {
+  fullName: "",
+  birthDate: "",
+  email: "",
+  gender: "",
+  password: "",
+  confirmPassword: "",
+};
+
 const Form = () => {
-  const [fullName, setFullName] = useState("");
-  const [birthDate, setBirthDate] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [gender, setGender] = useState("");
+  const [formData, setFormData] = useState<RegisterFormData>(initialFormData);
+
+  const handleChange = <K extends keyof RegisterFormData>(
+    field: K,
+    value: RegisterFormData[K],
+  ) => {
+    setFormData((previous) => ({
+      ...previous,
+      [field]: value,
+    }));
+  };
+
   const navigate = useNavigate();
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-
-    console.log({
-      fullName,
-      birthDate,
-      email,
-      password,
-      confirmPassword,
-      gender,
-    });
-
-    navigate("/dashboard");
+    if (formData.password === formData.confirmPassword) {
+      navigate("/dashboard");
+    }
   };
 
   return (
@@ -91,7 +95,7 @@ const Form = () => {
         placeholder="Juan Pérez"
         name="fullName"
         id="fullName"
-        onChange={(e) => setFullName(e.target.value)}
+        onChange={(e) => handleChange("fullName", e.target.value)}
       />
       <FormInput
         required
@@ -101,7 +105,7 @@ const Form = () => {
         placeholder="Selecciona tu fecha"
         name="birthDate"
         id="birthDate"
-        onChange={(e) => setBirthDate(e.target.value)}
+        onChange={(e) => handleChange("birthDate", e.target.value)}
       />
       <FormInput
         required
@@ -111,7 +115,7 @@ const Form = () => {
         name="email"
         id="email"
         icon={<Mail className="size-7" color="#8e96a5" />}
-        onChange={(e) => setEmail(e.target.value)}
+        onChange={(e) => handleChange("email", e.target.value)}
       />
       <FormInput
         required
@@ -121,7 +125,7 @@ const Form = () => {
         name="password"
         id="password"
         icon={<Lock className="size-7" color="#8e96a5" />}
-        onChange={(e) => setPassword(e.target.value)}
+        onChange={(e) => handleChange("password", e.target.value)}
       />
       <FormInput
         required
@@ -131,9 +135,9 @@ const Form = () => {
         name="confirmPassword"
         id="confirmPassword"
         icon={<Lock className="size-7" color="#8e96a5" />}
-        onChange={(e) => setConfirmPassword(e.target.value)}
+        onChange={(e) => handleChange("confirmPassword", e.target.value)}
       />
-      {confirmPassword && password !== confirmPassword && (
+      {formData.confirmPassword && formData.password !== formData.confirmPassword && (
         <p className="text-red-500 text-sm mt-2">
           Las contraseñas no coinciden.
         </p>
@@ -147,8 +151,13 @@ const Form = () => {
           <select
             id="gender"
             name="gender"
-            value={gender}
-            onChange={(e) => setGender(e.target.value)}
+            value={formData.gender}
+            onChange={(e) =>
+              handleChange(
+                "gender",
+                e.target.value as RegisterFormData["gender"],
+              )
+            }
             className="w-full focus:outline-0 bg-transparent cursor-pointer"
           >
             <option value="" disabled>

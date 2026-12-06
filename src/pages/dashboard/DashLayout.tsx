@@ -1,16 +1,18 @@
 import { type ComponentType } from "react";
-import ArrowDown from "../../assets/arrowDown";
-import Bell from "../../assets/bell";
-import Logo from "../../assets/logo";
 import { Link, NavLink, Outlet } from "react-router-dom";
-import Home from "../../assets/home";
-import Card from "../../assets/card";
-import Changes from "../../assets/changes";
-import Planet from "../../assets/planet";
-import Waller from "../../assets/wallet";
-import Category from "../../assets/category";
-import Config from "../../assets/config";
-import File from "../../assets/file";
+import {
+  ArrowDown,
+  Bell,
+  Card,
+  Category,
+  Changes,
+  Config,
+  File,
+  Home,
+  Logo,
+  Planet,
+  Wallet,
+} from "@/assets/icons";
 
 const UserIcon = () => {
   return (
@@ -103,7 +105,7 @@ const NavBar = (props: { className?: string, className2?: string }) => {
     },
     {
       name: "Presupuestos",
-      icon: Waller,
+      icon: Wallet,
       path: "/dashboard/presupuestos",
     },
     {

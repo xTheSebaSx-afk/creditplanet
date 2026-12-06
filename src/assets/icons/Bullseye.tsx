@@ -1,14 +1,20 @@
-const Bullseye = (props: { className?: string; color?: string }) => {
+import type { SVGProps } from "react";
+
+function Bullseye({
+  color = "currentColor",
+  ...props
+}: SVGProps<SVGSVGElement>) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width="1em"
       height="1em"
       viewBox="0 0 24 24"
-      className={props.className}
+      aria-hidden="true"
+      {...props}
     >
       <g className="bullseye-outline">
-        <g fill={props.color || "currentColor"}>
+        <g fill={color}>
           <path
             fillRule="evenodd"
             d="M12.26 2.948a1 1 0 0 1-.916 1.079a8 8 0 1 0 8.504 9.527a1 1 0 1 1 1.962.389a10 10 0 1 1-10.63-11.91a1 1 0 0 1 1.08.915"
