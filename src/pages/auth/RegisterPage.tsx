@@ -2,6 +2,7 @@ import { useEffect, useState, type SubmitEvent } from "react";
 import type { RegisterFormData } from "../../types/auth.types";
 import { Cake, Lock, Mail, People, User } from "@/assets/icons";
 import { Button, FormInput, FormSelect } from "@/components/ui";
+import { PATHS } from "@/routes/paths";
 import { Link, useNavigate } from "react-router-dom";
 
 const initialFormData: RegisterFormData = {
@@ -35,7 +36,7 @@ const Form = () => {
     if (passwordsMismatch) {
       return;
     }
-    navigate("/dashboard");
+    navigate(PATHS.dashboard.root);
   };
 
   return (
@@ -129,7 +130,7 @@ const Form = () => {
       </Button>
       <p className="text-center text-sm mt-3">
         ¿Ya tienes una cuenta?
-        <Link to="/login" target="_blank" className="text-[#3c7af5] ml-1">
+        <Link to={PATHS.login} target="_blank" className="text-[#3c7af5] ml-1">
           Inicia sesión
         </Link>
       </p>

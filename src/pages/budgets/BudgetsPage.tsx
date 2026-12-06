@@ -1,4 +1,4 @@
-function Presupuesto() {
+function BudgetsPage() {
   return (
     <div>
       <h2 className="text-xl">Presupuesto</h2>
@@ -6,4 +6,4 @@ function Presupuesto() {
   )
 }
 
-export default Presupuesto
+export default BudgetsPage

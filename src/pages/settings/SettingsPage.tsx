@@ -1,4 +1,4 @@
-function Ajustes() {
+function SettingsPage() {
   return (
     <div>
       <h2 className="text-xl">Ajustes</h2>
@@ -6,4 +6,4 @@ function Ajustes() {
   )
 }
 
-export default Ajustes
+export default SettingsPage

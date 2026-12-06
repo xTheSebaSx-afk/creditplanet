@@ -1,4 +1,4 @@
-function Categorias() {
+function CategoriesPage() {
   return (
     <div>
       <h2 className="text-xl">Categorias</h2>
@@ -6,4 +6,4 @@ function Categorias() {
   )
 }
 
-export default Categorias
+export default CategoriesPage

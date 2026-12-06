@@ -263,7 +263,7 @@ const Start = () => {
   );
 };
 
-function Body() {
+function LandingBody() {
   return (
     <main className="bg-linear-to-b from-[#d9e7fc] to-[#f9fafc] relative w-full">
       <Stats />
@@ -275,4 +275,4 @@ function Body() {
   );
 }
 
-export default Body;
+export default LandingBody;

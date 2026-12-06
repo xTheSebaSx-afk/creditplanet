@@ -2,13 +2,14 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { Logo, Menu as MenuIcon } from "@/assets/icons";
 import { Button } from "@/components/ui";
+import { PATHS } from "@/routes/paths";
 
 const Menu = () => {
   return (
     <>
       <ul className="flex flex-col gap-2 px-5 py-4 bg-white rounded-lg shadow-lg absolute top-15 right-5 md:hidden">
         <li className="text-[#1236c4] hover:underline decoration-[#6d88f3] underline-offset-4">
-          <Link to="/">Inicio</Link>
+          <Link to={PATHS.home}>Inicio</Link>
         </li>
         <li className="hover:underline underline-offset-4 decoration-[#c2c6cc]">
           <a href="#functions">Funciones</a>
@@ -27,7 +28,7 @@ const Menu = () => {
   );
 };
 
-function NavBar() {
+function LandingNav() {
   const [open, setOpen] = useState(false);
 
   const manageClick = () => {
@@ -43,7 +44,7 @@ function NavBar() {
         <li className="grow mx-auto max-w-130">
           <ul className="md:flex justify-around font-semibold hidden">
             <li className="text-[#1236c4] hover:underline decoration-[#6d88f3] underline-offset-4">
-              <Link to="/">Inicio</Link>
+              <Link to={PATHS.home}>Inicio</Link>
             </li>
             <li className="hover:underline underline-offset-4 decoration-[#c2c6cc]">
               <a href="#functions">Funciones</a>
@@ -62,13 +63,13 @@ function NavBar() {
         <li className="md:block hidden">
           <ul className="flex gap-2">
             <li>
-              <Button variant="secondary" to="/login">
+              <Button variant="secondary" to={PATHS.login}>
                 Iniciar sesión
               </Button>
             </li>
             <li>
-              <Button variant="primary" to="/registro">
-                Registrarse
+              <Button variant="primary" to={PATHS.register}>
+                Crear cuenta
               </Button>
             </li>
           </ul>
@@ -76,7 +77,7 @@ function NavBar() {
         <Button
           className="md:hidden block"
           variant="secondary"
-          to="/login"
+          to={PATHS.login}
         >
           Iniciar sesión
         </Button>
@@ -89,4 +90,4 @@ function NavBar() {
   );
 }
 
-export default NavBar;
+export default LandingNav;

@@ -4,6 +4,7 @@ import {
   Lock
 } from "@/assets/icons";
 import { Button, FormInput } from "@/components/ui";
+import { PATHS } from "@/routes/paths";
 import { Link, useNavigate } from "react-router-dom";
 
 
@@ -23,7 +24,7 @@ const Form = () => {
     } else if (password.length === 0) {
       setErrors("Contraseña requerida");
     } else {
-      navigate("/dashboard");
+      navigate(PATHS.dashboard.root);
     }
 
     setTimeout(() => {
@@ -78,7 +79,7 @@ const Form = () => {
       </Button>
       <p className="text-center text-sm mt-3">
         ¿Aún no tienes cuenta?
-        <Link to="/registro" target="_blank" className="text-[#3c7af5] ml-1">
+        <Link to={PATHS.register} target="_blank" className="text-[#3c7af5] ml-1">
           Regístrate
         </Link>
       </p>

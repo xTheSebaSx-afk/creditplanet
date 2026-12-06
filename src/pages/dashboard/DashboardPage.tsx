@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, Wallet } from "@/assets/icons";
 import ExpensesChart from "@/components/ui/ExpensesChart";
+import { PATHS } from "@/routes/paths";
 import { Link } from "react-router-dom";
 
 const Card = ({
@@ -150,7 +151,7 @@ const Presupuesto = ({ data }: { data: Presupuesto[] }) => {
     <div className="w-full p-6 grow">
       <div className="w-full flex justify-between gap-4">
         <h3>Presupuestos</h3>
-        <Link to="/dashboard/presupuestos" className="text-[#437ffc]">
+        <Link to={PATHS.dashboard.budgets} className="text-[#437ffc]">
           Ver todos
         </Link>
       </div>
@@ -306,7 +307,7 @@ const LastsTransactions = ({
     <div className="w-full p-6 grow">
       <div className="w-full flex justify-between gap-4">
         <h3>Últimos movimientos</h3>
-        <Link to="/dashboard/movimientos" className="text-[#437ffc]">
+        <Link to={PATHS.dashboard.transactions} className="text-[#437ffc]">
           Ver todos
         </Link>
       </div>
@@ -319,7 +320,7 @@ const LastsTransactions = ({
   );
 };
 
-function Home() {
+function DashboardPage() {
   const data = [
     {
       category: "Comida",
@@ -378,4 +379,4 @@ function Home() {
   );
 }
 
-export default Home;
+export default DashboardPage;

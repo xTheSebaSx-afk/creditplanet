@@ -11,6 +11,8 @@ import {
   Config,
 } from "@/assets/icons";
 
+import { PATHS } from "@/routes/paths";
+
 export interface NavigationItem {
   name: string;
   path: string;
@@ -22,37 +24,37 @@ export const DASHBOARD_NAVIGATION: NavigationItem[] = [
   {
     name: "Inicio",
     icon: Home,
-    path: "/dashboard",
+    path: PATHS.dashboard.root,
     end: true,
   },
   {
     name: "Cuentas",
     icon: Card,
-    path: "/dashboard/cuentas",
+    path: PATHS.dashboard.accounts,
   },
   {
     name: "Movimientos",
     icon: Changes,
-    path: "/dashboard/movimientos",
+    path: PATHS.dashboard.transactions,
   },
   {
     name: "Presupuestos",
     icon: Wallet,
-    path: "/dashboard/presupuestos",
+    path: PATHS.dashboard.budgets,
   },
   {
     name: "Reportes",
     icon: File,
-    path: "/dashboard/reportes",
+    path: PATHS.dashboard.reports,
   },
   {
     name: "Categorías",
     icon: Category,
-    path: "/dashboard/categorias",
+    path: PATHS.dashboard.categories,
   },
   {
     name: "Ajustes",
     icon: Config,
-    path: "/dashboard/ajustes",
+    path: PATHS.dashboard.settings,
   },
 ];

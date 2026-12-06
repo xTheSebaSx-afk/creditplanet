@@ -1,7 +1,7 @@
 import { Check } from "@/assets/icons";
 import { Button } from "@/components/ui";
 
-function Header() {
+function LandingHeader() {
   return (
     <header className="flex items-start lg:justify-center px-14 py-4 pb-20 w-full h-max gap-10 bg-[linear-gradient(120deg,#dae8fc_0%,#dae8fc_50%,#a1c3f9_60%,#6196fc_100%)]">
       <div className="lg:w-[40%] sm:w-[70%] w-full">
@@ -36,4 +36,4 @@ function Header() {
   );
 }
 
-export default Header;
+export default LandingHeader;

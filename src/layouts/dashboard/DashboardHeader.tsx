@@ -2,6 +2,7 @@
 import { Link } from "react-router-dom";
 
 import { Logo, Planet } from "@/assets/icons";
+import { PATHS } from "@/routes/paths";
 
 import UserMenu from "./UserMenu";
 
@@ -17,7 +18,7 @@ function DashboardHeader() {
       "
     >
       <Link
-        to="/"
+        to={PATHS.home}
         aria-label="Ir a la página principal de CreditPlanet"
         className="shrink-0"
       >

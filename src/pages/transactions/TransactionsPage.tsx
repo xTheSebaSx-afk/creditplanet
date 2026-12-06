@@ -1,4 +1,4 @@
-function Movimientos() {
+function TransactionsPage() {
   return (
     <div>
       <h2 className="text-xl">Movimientos</h2>
@@ -6,4 +6,4 @@ function Movimientos() {
   )
 }
 
-export default Movimientos
+export default TransactionsPage

@@ -162,7 +162,7 @@ const NoContent = () => {
   );
 };
 
-function Cuentas() {
+function AccountsPage() {
   return (
     <>
       <div className="w-full flex justify-between mb-6">
@@ -181,4 +181,4 @@ function Cuentas() {
   );
 }
 
-export default Cuentas;
+export default AccountsPage;

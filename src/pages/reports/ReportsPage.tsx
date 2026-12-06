@@ -1,4 +1,4 @@
-function Reportes() {
+function ReportsPage() {
   return (
     <div>
       <h2 className="text-xl">Reportes</h2>
@@ -6,4 +6,4 @@ function Reportes() {
   )
 }
 
-export default Reportes
+export default ReportsPage

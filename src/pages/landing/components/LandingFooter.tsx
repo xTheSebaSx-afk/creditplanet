@@ -1,6 +1,6 @@
 import { Logo } from "@/assets/icons";
 
-function Footer() {
+function LandingFooter() {
   return (
     <footer className="bg-[#021a37] text-[#dfe2e6] py-8">
       <ul className="w-full flex justify-around items-start m-auto">
@@ -45,4 +45,4 @@ function Footer() {
   );
 }
 
-export default Footer;
+export default LandingFooter;
