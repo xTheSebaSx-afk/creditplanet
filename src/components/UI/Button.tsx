@@ -1,49 +1,109 @@
-import { Link } from "react-router-dom";
 
-type ButtonVariants = "primary" | "secondary" | "danger" | "white" | "form";
+import type {
+  ComponentPropsWithoutRef,
+  ReactNode,
+} from "react";
+import { Link, type LinkProps } from "react-router-dom";
 
-type ButtonProps = {
-  text: string;
-  type: ButtonVariants;
+type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "danger"
+  | "white"
+  | "form";
+
+interface BaseButtonProps {
+  children: ReactNode;
+  variant?: ButtonVariant;
   className?: string;
-  link?: string;
-  onClick?: (e: any) => void;
-};
+}
 
-const variants = {
+type NativeButtonProps = BaseButtonProps &
+  Omit<
+    ComponentPropsWithoutRef<"button">,
+    keyof BaseButtonProps
+  > & {
+    to?: never;
+  };
+
+type LinkButtonProps = BaseButtonProps &
+  Omit<LinkProps, keyof BaseButtonProps>;
+
+type ButtonProps = NativeButtonProps | LinkButtonProps;
+
+const VARIANTS: Record<ButtonVariant, string> = {
   primary: "bg-[#2563EB] text-white",
+
   secondary:
     "bg-transparent text-[#496dfc] outline outline-1 outline-[#99b1fd]",
+
   white: "text-[#2c5df4] bg-[#fdfdff]",
+
   danger: "bg-[#FF2D00] text-white outline",
-  form: "bg-[#edf4fc] text-[#2c5df4] hover:bg-[#2c5df4] hover:text-[#edf4fc]",
+
+  form:
+    "bg-[#edf4fc] text-[#2c5df4] hover:bg-[#2c5df4] hover:text-[#edf4fc]",
 };
 
-function Button({ text, type, className = "", link, onClick }: ButtonProps) {
-  const style = `
-    inline-flex items-center justify-center
+function isLinkButton(
+  props: ButtonProps,
+): props is LinkButtonProps {
+  return props.to !== undefined;
+}
+
+function Button(props: ButtonProps) {
+  const {
+    children,
+    variant = "primary",
+    className = "",
+  } = props;
+
+  const styles = `
+    inline-flex items-center justify-center gap-2
     px-4 py-2 rounded-lg
-    cursor-pointer
-    transition duration-300 hover:scale-105
-    ${variants[type]}
+    cursor-pointer transition duration-300
+    hover:scale-105
+    focus-visible:outline-2
+    focus-visible:outline-offset-2
+    focus-visible:outline-blue-500
+    disabled:opacity-50
+    disabled:cursor-not-allowed
+    disabled:hover:scale-100
+    ${VARIANTS[variant]}
     ${className}
   `;
 
-  if (link) {
+  if (isLinkButton(props)) {
+    const {
+      variant: _variant,
+      className: _className,
+      children: _children,
+      ...linkProps
+    } = props;
+
     return (
-      <Link to={link} className={style}>
-        {text}
+      <Link {...linkProps} className={styles}>
+        {children}
       </Link>
     );
   }
 
+  const {
+    to: _to,
+    variant: _variant,
+    className: _className,
+    children: _children,
+    type = "button",
+    ...buttonProps
+  } = props;
+
   return (
     <button
-      onClick={onClick}
-      className={style}
-      type={type == "form" ? "submit" : "button"}
+      {...buttonProps}
+      type={type}
+      className={styles}
     >
-      {text}
+      {children}
     </button>
   );
 }

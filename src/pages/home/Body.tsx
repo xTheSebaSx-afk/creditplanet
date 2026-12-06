@@ -13,7 +13,7 @@ import {
   User,
   Verify,
 } from "@/assets/icons";
-import Button from "@/components/UI/Button";
+import { Button } from "@/components/ui";
 import type { JSX } from "react";
 
 const StatCard = ({
@@ -256,7 +256,9 @@ const Start = () => {
           finanzas
         </p>
       </div>
-      <Button type="white" text="Crear cuenta gratis" link="/registro" />
+      <Button variant="white" to="/registro">
+        Crear cuenta gratis
+      </Button>
     </section>
   );
 };

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { Logo, Menu as MenuIcon } from "@/assets/icons";
-import Button from "@/components/UI/Button.tsx";
+import { Button } from "@/components/ui";
 
 const Menu = () => {
   return (
@@ -62,19 +62,24 @@ function NavBar() {
         <li className="md:block hidden">
           <ul className="flex gap-2">
             <li>
-              <Button type="secondary" text="Iniciar sesión" link="/login" />
+              <Button variant="secondary" to="/login">
+                Iniciar sesión
+              </Button>
             </li>
             <li>
-              <Button type="primary" text="Registrarse" link="/registro" />
+              <Button variant="primary" to="/registro">
+                Registrarse
+              </Button>
             </li>
           </ul>
         </li>
         <Button
           className="md:hidden block"
-          type="secondary"
-          text="Iniciar sesión"
-          link="/login"
-        />
+          variant="secondary"
+          to="/login"
+        >
+          Iniciar sesión
+        </Button>
         <button className="cursor-pointer ml-2" onClick={() => manageClick()}>
           <MenuIcon className="md:hidden size-10 block" />
         </button>

@@ -1,49 +1,8 @@
-import { useEffect, useState, type JSX, type SubmitEvent } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 import type { RegisterFormData } from "../../types/auth.types";
 import { Cake, Lock, Mail, People, User } from "@/assets/icons";
-import Button from "@/components/UI/Button";
+import { Button, FormInput, FormSelect } from "@/components/ui";
 import { Link, useNavigate } from "react-router-dom";
-
-const FormInput = ({
-  label,
-  type,
-  placeholder,
-  name,
-  id,
-  icon,
-  required,
-  onChange,
-}: {
-  label: string;
-  type: string;
-  placeholder: string;
-  name: string;
-  id: string;
-  icon?: JSX.Element;
-  required?: boolean;
-  onChange?: (e: any) => void;
-}) => {
-  return (
-    <div className="flex flex-col w-full">
-      <label htmlFor={id} className="font-semibold my-2 text-[13px]">
-        {label}
-      </label>
-      <div className="flex items-center gap-3 border border-[#d3d7e0] rounded-lg px-4 py-3 focus-within:border-[#2563EB] focus-within:ring-2 focus-within:ring-[#2563EB]/20 transition">
-        {icon}
-        <input
-          required={required}
-          onChange={onChange}
-          type={type}
-          id={id}
-          name={name}
-          placeholder={placeholder}
-          autoComplete={type == "email" ? "email" : "current-password"}
-          className="focus:outline-0 w-full"
-        />
-      </div>
-    </div>
-  );
-};
 
 const initialFormData: RegisterFormData = {
   fullName: "",
@@ -69,11 +28,14 @@ const Form = () => {
 
   const navigate = useNavigate();
 
+  const passwordsMismatch = formData.password !== formData.confirmPassword;
+
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (formData.password === formData.confirmPassword) {
-      navigate("/dashboard");
+    if (passwordsMismatch) {
+      return;
     }
+    navigate("/dashboard");
   };
 
   return (
@@ -94,6 +56,7 @@ const Form = () => {
         icon={<User className="size-7" color="#8e96a5" />}
         placeholder="Juan Pérez"
         name="fullName"
+        autoComplete="name"
         id="fullName"
         onChange={(e) => handleChange("fullName", e.target.value)}
       />
@@ -104,6 +67,7 @@ const Form = () => {
         icon={<Cake className="size-7" color="#8e96a5" />}
         placeholder="Selecciona tu fecha"
         name="birthDate"
+        autoComplete="bday-day"
         id="birthDate"
         onChange={(e) => handleChange("birthDate", e.target.value)}
       />
@@ -137,39 +101,32 @@ const Form = () => {
         icon={<Lock className="size-7" color="#8e96a5" />}
         onChange={(e) => handleChange("confirmPassword", e.target.value)}
       />
-      {formData.confirmPassword && formData.password !== formData.confirmPassword && (
-        <p className="text-red-500 text-sm mt-2">
+      {formData.confirmPassword && passwordsMismatch && (
+        <p role="alert" className="text-red-500 text-sm mt-2">
           Las contraseñas no coinciden.
         </p>
       )}
-      <div className="flex flex-col w-full">
-        <label htmlFor="gender" className="font-semibold my-2 text-[13px]">
-          Género
-        </label>
-        <div className="flex items-center justify-start gap-3 border border-[#d3d7e0] rounded-lg px-4 py-3 focus-within:border-[#2563EB] focus-within:ring-2 focus-within:ring-[#2563EB]/20 transition">
-          <People className="size-7" color="#8e96a5" />
-          <select
-            id="gender"
-            name="gender"
-            value={formData.gender}
-            onChange={(e) =>
-              handleChange(
-                "gender",
-                e.target.value as RegisterFormData["gender"],
-              )
-            }
-            className="w-full focus:outline-0 bg-transparent cursor-pointer"
-          >
-            <option value="" disabled>
-              Selecciona tu género
-            </option>
-            <option value="male">Masculino</option>
-            <option value="female">Femenino</option>
-            <option value="other">Otro</option>
-          </select>
-        </div>
-      </div>
-      <Button type="form" text="Crear cuenta" className="mt-5 w-full " />
+      <FormSelect
+        label="Género"
+        id="gender"
+        name="gender"
+        icon={<People className="size-7" color="#8e96a5" />}
+        value={formData.gender}
+        onChange={(e) =>
+          handleChange("gender", e.target.value as RegisterFormData["gender"])
+        }
+      >
+        <option value="" disabled>
+          Selecciona tu género
+        </option>
+
+        <option value="male">Masculino</option>
+        <option value="female">Femenino</option>
+        <option value="other">Otro</option>
+      </FormSelect>
+      <Button variant="form" type="submit" className="mt-5 w-full" disabled={passwordsMismatch}>
+        Crear cuenta
+      </Button>
       <p className="text-center text-sm mt-3">
         ¿Ya tienes una cuenta?
         <Link to="/login" target="_blank" className="text-[#3c7af5] ml-1">

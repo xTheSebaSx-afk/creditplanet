@@ -1,58 +1,11 @@
-import { useEffect, useState, type JSX, type SubmitEvent } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 import {
   Mail,
   Lock
 } from "@/assets/icons";
-import Button from "@/components/UI/Button";
+import { Button, FormInput } from "@/components/ui";
 import { Link, useNavigate } from "react-router-dom";
 
-const manageForm = (e: SubmitEvent<HTMLFormElement>) => {
-  e.preventDefault();
-
-  const navigate = useNavigate();
-  navigate("/dashboard");
-};
-
-const FormInput = ({
-  label,
-  type,
-  placeholder,
-  name,
-  id,
-  icon,
-  required,
-  onChange,
-}: {
-  label: string;
-  type: string;
-  placeholder: string;
-  name: string;
-  id: string;
-  icon?: JSX.Element;
-  required?: boolean;
-  onChange?: (e: any) => void;
-}) => {
-  return (
-    <div className="flex flex-col w-full">
-      <label htmlFor={id} className="font-semibold my-2 text-[13px]">
-        {label}
-      </label>
-      <div className="flex items-center gap-3 border border-[#d3d7e0] rounded-lg px-4 py-3 focus-within:border-[#2563EB] focus-within:ring-2 focus-within:ring-[#2563EB]/20 transition">
-        {icon}
-        <input
-          required={required}
-          onChange={onChange}
-          type={type}
-          id={id}
-          name={name}
-          placeholder={placeholder}
-          autoComplete={type == "email" ? "email" : "current-password"}
-          className="focus:outline-0 w-full"
-        />
-      </div>
-    </div>
-  );
-};
 
 const Form = () => {
   const [email, setEmail] = useState("");
@@ -82,7 +35,7 @@ const Form = () => {
 
   return (
     <form
-      onSubmit={(e) => manageForm(e)}
+      onSubmit={handleSubmit}
       className="bg-[#fdfefe] p-2 shadow-lg flex flex-col items-center min-h-full max-h-max py-15 px-10 lg:w-2/3"
     >
       <h1 className="text-xl lg:text-2xl font-bold text-center">
@@ -120,12 +73,9 @@ const Form = () => {
           </Link>
         </div>
       </div>
-      <Button
-        type="form"
-        text="Iniciar sesión"
-        className="mt-5 w-full"
-        onClick={(e) => handleSubmit(e)}
-      />
+      <Button variant="form" type="submit" className="mt-5 w-full">
+        Iniciar sesión
+      </Button>
       <p className="text-center text-sm mt-3">
         ¿Aún no tienes cuenta?
         <Link to="/registro" target="_blank" className="text-[#3c7af5] ml-1">

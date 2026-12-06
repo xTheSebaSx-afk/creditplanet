@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { Arrow, Bank, Card, Changes, Wallet } from "@/assets/icons";
-import Button from "@/components/UI/Button";
-import Icon from "@/components/UI/Icon";
+import { Button, Icon } from "@/components/ui";
 import type { Account } from "@/types/account.types";
 import { mockAccounts } from "@/mocks/accounts.mock";
 
@@ -169,10 +168,12 @@ function Cuentas() {
       <div className="w-full flex justify-between mb-6">
         <h2 className="text-xl">Cuentas</h2>
         <Button
-          type="primary"
-          text="+ Agregar cuenta"
+          variant="primary"
           onClick={handleAddAccount}
-        />
+        >
+          <Bank className="size-5" />
+          Agregar cuenta
+        </Button>
       </div>
       <Details />
       {mockAccounts.length > 0 ? <Content /> : <NoContent />}

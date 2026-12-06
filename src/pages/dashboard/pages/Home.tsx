@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, Wallet } from "@/assets/icons";
-import ExpensesChart from "@/components/UI/ExpensesChart";
+import ExpensesChart from "@/components/ui/ExpensesChart";
 import { Link } from "react-router-dom";
 
 const Card = ({

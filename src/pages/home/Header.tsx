@@ -1,5 +1,5 @@
 import { Check } from "@/assets/icons";
-import Button from "@/components/UI/Button.tsx";
+import { Button } from "@/components/ui";
 
 function Header() {
   return (
@@ -14,11 +14,12 @@ function Header() {
         </p>
         <div className="flex items-center justify-start w-full gap-3 flex-wrap">
           <Button
-            text="Comenzar Gratis"
-            link="/registro"
+            to="/registro"
             className="px-7 py-3 text-[#ffffff]"
-            type="primary"
-          />
+            variant="primary"
+          >
+            Comenzar Gratis
+          </Button>
           <span className="text-[#474e58] flex gap-2">
             <Check /> No necesitas tarjeta de crédito
           </span>
