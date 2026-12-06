@@ -20,8 +20,8 @@ function Header() {
           >
             Comenzar Gratis
           </Button>
-          <span className="text-[#474e58] flex gap-2">
-            <Check /> No necesitas tarjeta de crédito
+          <span className="text-[#474e58] flex gap-2 items-center">
+            <Check color="#409379" className="size-6" /> No necesitas tarjeta de crédito
           </span>
         </div>
       </div>

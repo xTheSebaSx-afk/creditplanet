@@ -39,17 +39,17 @@ const StatCard = ({
 const Stats = () => {
   const stats = [
     {
-      icon: <People className="size-10 md:size-12 m-5" />,
+      icon: <People className="size-10 md:size-12 m-5" color="#358dfc" />,
       title: "10,000+",
       subtitle: "Usuarios felices",
     },
     {
-      icon: <Stat className="size-10 md:size-12 m-5" />,
+      icon: <Stat className="size-10 md:size-12 m-5" color="#358dfc" />,
       title: "1M+",
       subtitle: "Movimientos registrados",
     },
     {
-      icon: <Verify className="size-10 md:size-12 m-5" />,
+      icon: <Verify className="size-10 md:size-12 m-5" color="#358dfc" />,
       title: "99.9%",
       subtitle: "Seguridad garantizada",
     },
@@ -98,36 +98,36 @@ const DetailCard = ({
 const Details = () => {
   const details = [
     {
-      icon: <Bank className="size-10 md:size-12 m-5" />,
+      icon: <Bank className="size-10 md:size-12 m-5" color="#1cc089" />,
       title: "Múltiples cuentas",
       subtitle:
         "Agrega todas tus cuentas bancarias y controla tu dinero fácilmente.",
     },
     {
-      icon: <Bar className="size-10 md:size-12 m-5" />,
+      icon: <Bar className="size-10 md:size-12 m-5" color="#2288fb" />,
       title: "Dashboard completo",
       subtitle:
         "Visualiza de un vistaso tus ingresos, gastos y presupuestos en tiempo real",
     },
     {
-      icon: <PieChart className="size-10 md:size-12 m-5" />,
+      icon: <PieChart className="size-10 md:size-12 m-5" color="#8160e6" />,
       title: "Presupuestos",
       subtitle:
         "Define límites diarios o mensuales y mantén tus finanzas bajo control.",
     },
     {
-      icon: <File className="size-10 md:size-12 m-5" />,
+      icon: <File className="size-10 md:size-12 m-5" color="#fc8e22" />,
       title: "Reportes detallados",
       subtitle:
         "Gráficos y estadísticas que te ayudan a entender tus hábitos financieros,",
     },
     {
-      icon: <Lock className="size-10 md:size-12 m-5" />,
+      icon: <Lock className="size-10 md:size-12 m-5" color="#24bd9a" />,
       title: "Seguridad garantizada",
       subtitle: "Tus datos protegidos con tecnología de última generación",
     },
     {
-      icon: <Mobile className="size-10 md:size-12 m-5" />,
+      icon: <Mobile className="size-10 md:size-12 m-5" color="#7351e2" />,
       title: "Accesible en cualquier lugar",
       subtitle: "Disponible en computadoras, tablets y dispositivos móviles",
     },
@@ -204,22 +204,22 @@ const StepCard = ({
 const Steps = () => {
   const steps = [
     {
-      icon: <User className="size-9 md:size-13" />,
+      icon: <User className="size-9 md:size-13" color="#2171f2" />,
       title: "1. Crea tu cuenta",
       subtitle: "Registrate en segundos y empieza hoy mismo.",
     },
     {
-      icon: <Bank className="size-9 md:size-13" />,
+      icon: <Bank className="size-9 md:size-13" color="#1cc089" />,
       title: "2. Agrega tus cuentas",
       subtitle: "Añade todas tus cuentas bancarias como referencia",
     },
     {
-      icon: <Radio className="size-9 md:size-13" />,
+      icon: <Radio className="size-9 md:size-13" color="#7857f4" />,
       title: "3. Registra tus movimientos",
       subtitle: "Lleva un registro de tus ingresos y gastos diarios",
     },
     {
-      icon: <StatLine className="size-9 md:size-13" />,
+      icon: <StatLine className="size-9 md:size-13" color="#2dcb94" />,
       title: "4. Obtén estadísticas",
       subtitle: "Analiza tus finanzas y toma mejores decisiones",
     },
