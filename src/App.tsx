@@ -2,7 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import HomePage from "./pages/home/HomePage";
 import LoginPage from "./pages/auth/LoginPage";
 import RegisterPage from "./pages/auth/RegisterPage";
-import DashLayout from "./pages/dashboard/DashLayout";
+import { DashboardLayout } from "@/layouts/dashboard";
 import Home from "./pages/dashboard/pages/Home";
 import Cuentas from "./pages/dashboard/pages/Cuentas";
 import Movimientos from "./pages/dashboard/pages/Movimientos";
@@ -19,7 +19,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/registro" element={<RegisterPage />} />
-          <Route path="/dashboard" element={<DashLayout />}>
+          <Route path="/dashboard" element={<DashboardLayout />}>
             <Route index element={<Home />} />
             <Route path="cuentas" element={<Cuentas />} />
             <Route path="movimientos" element={<Movimientos />} />
