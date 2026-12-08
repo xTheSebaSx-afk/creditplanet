@@ -1,14 +1,12 @@
 import { useEffect, useState } from "react";
 import { PieChart, Pie, ResponsiveContainer, Tooltip } from "recharts";
 
-type Expense = {
-  category: string;
-  amount: number;
-};
+import type { ExpenseByCategory } from "@/types/expense.types";
+import { formatCurrency } from "@/utils/currency";
 
-type Props = {
-  data: Expense[];
-};
+interface ExpensesChartProps {
+  data: ExpenseByCategory[];
+}
 
 const COLORS = [
   "#2563EB",
@@ -20,7 +18,7 @@ const COLORS = [
   "#0284C7",
 ];
 
-export default function ExpensesChart({ data }: Props) {
+export default function ExpensesChart({ data }: ExpensesChartProps) {
   const total = data.reduce((sum, item) => sum + item.amount, 0);
 
   const chartData = data.map((item, index) => ({
@@ -37,6 +35,28 @@ export default function ExpensesChart({ data }: Props) {
 
     return () => clearTimeout(timer);
   }, []);
+
+  if (total <= 0) {
+    return (
+      <article
+        className="
+      bg-white rounded-3xl shadow-sm
+      border border-[#E4ECF8] p-6
+    "
+      >
+        <h3 className="font-semibold text-slate-800">Gastos por categoría</h3>
+
+        <div
+          className="
+        flex flex-col items-center
+        justify-center min-h-56
+      "
+        >
+          <p className="text-slate-500 text-sm">No hay gastos registrados.</p>
+        </div>
+      </article>
+    );
+  }
 
   return (
     <article className="bg-white rounded-3xl shadow-md border border-[#E4ECF8] p-6 h-full">
@@ -62,7 +82,7 @@ export default function ExpensesChart({ data }: Props) {
 
               <Tooltip
                 formatter={(value) => [
-                  `S/ ${Number(value).toFixed(2)}`,
+                  formatCurrency(Number(value ?? 0)),
                   "Monto",
                 ]}
               />
@@ -73,16 +93,13 @@ export default function ExpensesChart({ data }: Props) {
             <span className="text-xs text-slate-500">Total</span>
 
             <span className="text-sm font-bold text-slate-800">
-              S/ {total.toFixed(2)}
+              {formatCurrency(total)}
             </span>
           </div>
         </div>
-
-        {/* Leyenda */}
         <div className="flex-1 w-full space-y-5">
           {chartData.map((item, index) => {
-            const percentage = (item.amount / total) * 100;
-
+            const percentage = total > 0 ? (item.amount / total) * 100 : 0;
             return (
               <div key={item.category}>
                 <div className="flex justify-between items-center">
@@ -96,7 +113,9 @@ export default function ExpensesChart({ data }: Props) {
                     </span>
                   </div>
                   <div className="text-right">
-                    <p className="font-semibold">S/ {item.amount.toFixed(2)}</p>
+                    <p className="font-semibold">
+                      {formatCurrency(item.amount)}
+                    </p>
                     <span className="text-sm text-slate-500">
                       {percentage.toFixed(1)}%
                     </span>

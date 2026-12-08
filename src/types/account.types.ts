@@ -1,4 +1,3 @@
-
 export type Currency = "PEN" | "USD";
 
 export type AccountActionType =
