@@ -1,11 +1,17 @@
-export type TransactionType = "purchase" | "expense" | "income";
+export type TransactionType =
+  | "income"
+  | "expense"
+  | "transfer"
+  | "deposit"
+  | "withdrawal";
 
 export interface Transaction {
-  date: string;
-  amount: number;
-  category: string;
-  type: TransactionType;
-  account: string;
-  description: string;
+  id: number;
   accountId: number;
+  destinationAccountId?: number;
+  type: TransactionType;
+  amount: number;
+  date: string;
+  category?: string;
+  description: string;
 }

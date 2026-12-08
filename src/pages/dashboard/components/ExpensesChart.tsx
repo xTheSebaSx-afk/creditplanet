@@ -1,3 +1,4 @@
+import type { Currency } from "@/types/bank-account.types";
 import { useEffect, useState } from "react";
 import { PieChart, Pie, ResponsiveContainer, Tooltip } from "recharts";
 
@@ -6,6 +7,7 @@ import { formatCurrency } from "@/utils/currency";
 
 interface ExpensesChartProps {
   data: ExpenseByCategory[];
+  currency?: Currency;
 }
 
 const COLORS = [
@@ -18,7 +20,7 @@ const COLORS = [
   "#0284C7",
 ];
 
-export default function ExpensesChart({ data }: ExpensesChartProps) {
+export default function ExpensesChart({ data, currency="PEN" }: ExpensesChartProps) {
   const total = data.reduce((sum, item) => sum + item.amount, 0);
 
   const chartData = data.map((item, index) => ({
@@ -82,7 +84,7 @@ export default function ExpensesChart({ data }: ExpensesChartProps) {
 
               <Tooltip
                 formatter={(value) => [
-                  formatCurrency(Number(value ?? 0)),
+                  formatCurrency(Number(value ?? 0), currency),
                   "Monto",
                 ]}
               />
@@ -93,7 +95,7 @@ export default function ExpensesChart({ data }: ExpensesChartProps) {
             <span className="text-xs text-slate-500">Total</span>
 
             <span className="text-sm font-bold text-slate-800">
-              {formatCurrency(total)}
+              {formatCurrency(total, currency)}
             </span>
           </div>
         </div>
@@ -114,7 +116,7 @@ export default function ExpensesChart({ data }: ExpensesChartProps) {
                   </div>
                   <div className="text-right">
                     <p className="font-semibold">
-                      {formatCurrency(item.amount)}
+                      {formatCurrency(item.amount, currency)}
                     </p>
                     <span className="text-sm text-slate-500">
                       {percentage.toFixed(1)}%

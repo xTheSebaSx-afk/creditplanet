@@ -1,71 +1,122 @@
-import { Link } from "react-router-dom";
+import dayjs from "dayjs"
+
 import { Arrow, Bank, Card, Changes, Wallet } from "@/assets/icons";
 import { Button, Icon } from "@/components/ui";
-import type { Account } from "@/types/account.types";
-import { mockAccounts } from "@/mocks/accounts.mock";
+import { Link } from "react-router-dom";
 
-const DetailsItem = ({ data }: { data: Account[] }) => {
+import type { BankAccount } from "@/types/bank-account.types";
+
+import { mockBankAccounts } from "@/mocks/bank-accounts.mock";
+import { mockTransactions } from "@/mocks/transactions.mock";
+
+import { getAccountBalance, getBalancesByCurrency } from "@/utils/bank-account";
+
+import {
+  getAccountTransactions,
+  getRecentTransactions,
+  getMonthlyTransactions,
+} from "@/utils/transaction";
+
+import { formatCurrency } from "@/utils/currency";
+import { PATHS } from "@/routes/paths";
+
+const DetailsItem = ({ data }: { data: BankAccount[] }) => {
+  const balances = getBalancesByCurrency(data, mockTransactions);
+
+  const highestBalanceAccount = data
+    .filter((account) => account.currency === "PEN")
+    .map((account) => ({
+      ...account,
+      balance: getAccountBalance(account, mockTransactions),
+    }))
+    .reduce<(BankAccount & { balance: number }) | undefined>(
+      (highest, account) => {
+        if (!highest || account.balance > highest.balance) {
+          return account;
+        }
+
+        return highest;
+      },
+      undefined,
+    );
+
+  const accountIds = new Set(data.map((account) => account.id));
+
+  const monthlyTransactions = getMonthlyTransactions(
+    mockTransactions,
+    new Date().getFullYear(),
+    new Date().getMonth() + 1,
+  ).filter(
+    (transaction) =>
+      accountIds.has(transaction.accountId) ||
+      (transaction.type === "transfer" &&
+        transaction.destinationAccountId !== undefined &&
+        accountIds.has(transaction.destinationAccountId)),
+  );
+
   return (
     <>
       <div className="flex gap-2 items-center">
         <Icon icon={Wallet} className="size-8" color="#0caa69" />
-        <div className="flex flex-col gap-2">
+
+        <div>
           <h3 className="text-md text-[#73788c]">Saldo total en cuentas</h3>
-          <div>
-            <span className="text-2xl font-medium">
-              S/.{" "}
-              {data.reduce((sum, item) => sum + item.balance, 0).toFixed(2) ??
-                0}
-            </span>
-            <p className="text-sm font-medium text-green-500">↑ 8.3%</p>
-          </div>
+
+          <p className="text-2xl font-medium">
+            {formatCurrency(balances.PEN, "PEN")}
+          </p>
+
+          <p className="text-sm text-[#838a9b]">
+            {formatCurrency(balances.USD, "USD")}
+          </p>
         </div>
       </div>
+
       <div className="flex gap-2 items-center">
         <Icon icon={Bank} className="size-8" color="#0caa69" />
+
         <div>
           <h3 className="text-md text-[#73788c]">Total de cuentas</h3>
-          <div>
-            <span className="text-2xl font-medium">{data.length ?? 0}</span>
-            <p className="text-[#838a9b] font-medium text-sm">
-              Cuentas activas
-            </p>
-          </div>
+
+          <p className="text-2xl font-medium">{data.length}</p>
+
+          <p className="text-[#838a9b] text-sm">Cuentas registradas</p>
         </div>
       </div>
+
       <div className="flex gap-2 items-center">
         <Icon icon={Card} className="size-8" color="#0caa69" />
+
         <div>
-          <h3 className="text-md text-[#73788c]">Cuenta con mayor saldo</h3>
-          <div>
-            <span className="text-xl font-medium">
-              {data.sort((a, b) => b.balance - a.balance)[0]?.name ??
-                "No hay cuenta"}
-            </span>
-            <p className="text-sm font-medium text-[#838a9b]">
-              S/.{" "}
-              {data
-                .sort((a, b) => b.balance - a.balance)[0]
-                ?.balance.toFixed(2) ?? 0}
-            </p>
-          </div>
+          <h3 className="text-md text-[#73788c]">Mayor saldo en PEN</h3>
+
+          <p className="text-xl font-medium">
+            {highestBalanceAccount?.name ?? "Sin cuentas"}
+          </p>
+
+          <p className="text-sm text-[#838a9b]">
+            {highestBalanceAccount
+              ? formatCurrency(highestBalanceAccount.balance)
+              : "—"}
+          </p>
         </div>
       </div>
+
       <div className="flex gap-2 items-center">
         <Icon icon={Changes} className="size-8" color="#0caa69" />
+
         <div>
-          <h3 className="text-md text-[#73788c]">Movimientos este mes</h3>
-          <div>
-            <span className="text-2xl font-medium">
-              {data.reduce((sum, item) => sum + item.actions.length, 0) ?? 0}
-            </span>
-            <Link
-              to="/dashboard/movimientos"
-              className="block text-sm font-medium text-[#0d47fe]"
-            >
-              Ver en movimientos <Arrow className="inline size-5" />
-            </Link>
-          </div>
+          <h3 className="text-md text-[#73788c]">Movimientos de {dayjs(Date.now()).format("MMMM YY").toLowerCase()}</h3>
+
+          <p className="text-2xl font-medium">{monthlyTransactions.length}</p>
+
+          <Link
+            to={PATHS.dashboard.transactions}
+            className="block text-sm font-medium text-[#0d47fe]"
+          >
+            Ver movimientos
+            <Arrow className="inline size-5" />
+          </Link>
         </div>
       </div>
     </>
@@ -75,7 +126,7 @@ const DetailsItem = ({ data }: { data: Account[] }) => {
 const Details = () => {
   return (
     <div className="w-full p-6 flex justify-around gap-2 bg-white rounded-2xl shadow-md divide-x divide-[#eff2fb]">
-      <DetailsItem data={mockAccounts} />
+      <DetailsItem data={mockBankAccounts} />
     </div>
   );
 };
@@ -84,43 +135,67 @@ const handleAddAccount = () => {
   console.log("Agregar cuenta");
 };
 
-const AccountCard = ({ account }: { account: Account }) => {
+const AccountCard = ({ account }: { account: BankAccount }) => {
+  const balance = getAccountBalance(account, mockTransactions);
+
+  const transactions = getAccountTransactions(mockTransactions, account.id);
+
+  const lastTransaction = getRecentTransactions(transactions, 1)[0];
+
   return (
-    <tr key={account.name} className="border-b border-[#e5e9f2] last:border-0">
+    <tr className="border-b border-[#e5e9f2] last:border-0">
       <td className="px-4 py-4">
         <div className="flex items-center gap-3">
           <div className="size-8 rounded-full bg-blue-600" />
-          <Link to={`/dashboard/cuentas/${account.id}`}>
+
+          <div>
             <p className="font-medium">{account.name}</p>
+
             <p className="text-xs text-[#73788c]">{account.type}</p>
-          </Link>
+          </div>
         </div>
       </td>
+
       <td className="px-4 py-4">
-        <span className="rounded-full bg-green-100 px-3 py-1 text-xs text-green-600">
+        <span
+          className="
+          rounded-full bg-green-100
+          px-3 py-1 text-xs text-green-600
+        "
+        >
           {account.type}
         </span>
       </td>
-      <td className="px-4 py-4">
-        <div>
-          <p>
-            {new Intl.NumberFormat("es-PE", {
-              style: "currency",
-              currency: account.currency,
-            }).format(account.balance)}
-          </p>
-          <p className="text-xs text-green-500">↑ 8.3%</p>
-        </div>
+
+      <td className="px-4 py-4 font-medium">
+        {formatCurrency(balance, account.currency)}
       </td>
+
       <td className="px-4 py-4">{account.currency}</td>
+
       <td className="px-4 py-4">
-        <div className="text-xs">
-          <p>Hoy, 10:30 AM</p>
-          <p className="text-[#73788c]">Supermercado Wong</p>
-        </div>
+        {lastTransaction ? (
+          <div className="text-xs">
+            <p>{lastTransaction.date}</p>
+
+            <p className="text-[#73788c]">{lastTransaction.description}</p>
+          </div>
+        ) : (
+          <p className="text-xs text-[#73788c]">Sin movimientos</p>
+        )}
       </td>
+
       <td className="px-4 py-4">
-        <button className="flex size-10 items-center justify-center rounded-lg border border-[#e5e9f2]">
+        <button
+          type="button"
+          disabled
+          aria-label={`Acciones de ${account.name}`}
+          className="
+            flex size-10 items-center justify-center
+            rounded-lg border border-[#e5e9f2]
+            disabled:opacity-50
+          "
+        >
           ⋮
         </button>
       </td>
@@ -145,7 +220,7 @@ const Content = () => {
           </tr>
         </thead>
         <tbody>
-          {mockAccounts.map((account) => (
+          {mockBankAccounts.map((account) => (
             <AccountCard account={account} key={account.id} />
           ))}
         </tbody>
@@ -167,16 +242,13 @@ function AccountsPage() {
     <>
       <div className="w-full flex justify-between mb-6">
         <h2 className="text-xl">Cuentas</h2>
-        <Button
-          variant="primary"
-          onClick={handleAddAccount}
-        >
+        <Button variant="primary" onClick={handleAddAccount}>
           <Bank className="size-5" />
           Agregar cuenta
         </Button>
       </div>
       <Details />
-      {mockAccounts.length > 0 ? <Content /> : <NoContent />}
+      {mockBankAccounts.length > 0 ? <Content /> : <NoContent />}
     </>
   );
 }

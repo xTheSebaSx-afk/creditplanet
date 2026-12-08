@@ -1,41 +1,107 @@
-import type { Transaction } from "@/types/transaction.types";
+import type {
+  Transaction,
+  TransactionType,
+} from "@/types/transaction.types";
+
+import type { ExpenseByCategory } from "@/types/expense.types";
+
+export const TRANSACTION_LABELS: Record<TransactionType, string> = {
+  income: "Ingreso",
+  expense: "Gasto",
+  transfer: "Transferencia",
+  deposit: "Depósito",
+  withdrawal: "Retiro",
+};
 
 export function isIncome(transaction: Transaction): boolean {
   return transaction.type === "income";
 }
 
 export function isExpense(transaction: Transaction): boolean {
-  return (
-    transaction.type === "purchase" ||
-    transaction.type === "expense"
-  );
+  return transaction.type === "expense";
 }
 
 export function getTotalIncome(
-  transactions: Transaction[],
+  transactions: readonly Transaction[],
 ): number {
   return transactions
     .filter(isIncome)
-    .reduce((total, transaction) => {
-      return total + transaction.amount;
-    }, 0);
+    .reduce((total, transaction) => total + transaction.amount, 0);
 }
 
 export function getTotalExpenses(
-  transactions: Transaction[],
+  transactions: readonly Transaction[],
 ): number {
   return transactions
     .filter(isExpense)
-    .reduce((total, transaction) => {
-      return total + transaction.amount;
-    }, 0);
+    .reduce((total, transaction) => total + transaction.amount, 0);
 }
 
 export function getNetBalance(
-  transactions: Transaction[],
+  transactions: readonly Transaction[],
 ): number {
-  return (
-    getTotalIncome(transactions) -
-    getTotalExpenses(transactions)
+  return getTotalIncome(transactions) - getTotalExpenses(transactions);
+}
+
+export function getAccountTransactions(
+  transactions: readonly Transaction[],
+  accountId: number,
+): Transaction[] {
+  return transactions.filter(
+    (transaction) =>
+      transaction.accountId === accountId ||
+      (
+        transaction.type === "transfer" &&
+        transaction.destinationAccountId === accountId
+      ),
+  );
+}
+
+export function getMonthlyTransactions(
+  transactions: readonly Transaction[],
+  year: number,
+  month: number,
+): Transaction[] {
+  const period = `${year}-${String(month).padStart(2, "0")}`;
+
+  return transactions.filter(
+    (transaction) => transaction.date.startsWith(`${period}-`),
+  );
+}
+
+export function getRecentTransactions(
+  transactions: readonly Transaction[],
+  limit = 5,
+): Transaction[] {
+  return [...transactions]
+    .sort(
+      (a, b) =>
+        b.date.localeCompare(a.date) || b.id - a.id,
+    )
+    .slice(0, limit);
+}
+
+export function getExpensesByCategory(
+  transactions: readonly Transaction[],
+): ExpenseByCategory[] {
+  const expenses = new Map<string, number>();
+
+  for (const transaction of transactions) {
+    if (!isExpense(transaction)) continue;
+
+    const category = transaction.category ?? "Sin categoría";
+
+    expenses.set(
+      category,
+      (expenses.get(category) ?? 0) + transaction.amount,
+    );
+  }
+
+  return Array.from(
+    expenses,
+    ([category, amount]) => ({
+      category,
+      amount,
+    }),
   );
 }

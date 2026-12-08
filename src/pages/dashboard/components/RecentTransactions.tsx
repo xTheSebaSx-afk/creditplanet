@@ -1,26 +1,28 @@
 import { Link } from "react-router-dom";
 
 import type { Transaction } from "@/types/transaction.types";
+import type { BankAccount } from "@/types/bank-account.types";
+
 import { PATHS } from "@/routes/paths";
+import { getRecentTransactions } from "@/utils/transaction";
 
 import TransactionItem from "./TransactionItem";
 
 interface RecentTransactionsProps {
-  transactions: Transaction[];
+  transactions: readonly Transaction[];
+  accounts: readonly BankAccount[];
 }
 
 function RecentTransactions({
   transactions,
+  accounts,
 }: RecentTransactionsProps) {
-  const recentTransactions = [...transactions]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, 5);
+  const recentTransactions = getRecentTransactions(transactions);
 
   return (
     <section className="
       bg-white border border-[#E4ECF8]
-      shadow-sm rounded-3xl p-6
-      min-w-0
+      shadow-sm rounded-3xl p-6 min-w-0
     ">
       <div className="flex justify-between items-center gap-4">
         <h3 className="font-semibold">
@@ -38,8 +40,9 @@ function RecentTransactions({
       <div className="mt-3 divide-y divide-slate-100">
         {recentTransactions.map((transaction) => (
           <TransactionItem
-            key={`${transaction.accountId}-${transaction.date}-${transaction.description}`}
+            key={transaction.id}
             transaction={transaction}
+            accounts={accounts}
           />
         ))}
 

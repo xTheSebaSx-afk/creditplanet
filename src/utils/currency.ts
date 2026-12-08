@@ -1,4 +1,4 @@
-import type { Currency } from "@/types/account.types";
+import type { Currency } from "@/types/bank-account.types";
 
 const CURRENCY_FORMATTERS: Record<Currency, Intl.NumberFormat> = {
   PEN: new Intl.NumberFormat("es-PE", {
