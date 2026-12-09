@@ -77,3 +77,10 @@ export function getBalancesByCurrency(
     USD: getTotalBalanceByCurrency(accounts, transactions, "USD"),
   };
 }
+
+export function getUserBankAccounts(
+  accounts: readonly BankAccount[],
+  userId: number,
+): BankAccount[] {
+  return accounts.filter((account) => account.userId === userId);
+}

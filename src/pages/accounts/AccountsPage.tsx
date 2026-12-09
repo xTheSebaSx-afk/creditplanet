@@ -6,28 +6,33 @@ import { Link } from "react-router-dom";
 
 import type { BankAccount } from "@/types/bank-account.types";
 
+import { mockCurrentUser } from "@/mocks/users.mock";
 import { mockBankAccounts } from "@/mocks/bank-accounts.mock";
 import { mockTransactions } from "@/mocks/transactions.mock";
 
-import { getAccountBalance, getBalancesByCurrency } from "@/utils/bank-account";
+import { getAccountBalance, getBalancesByCurrency, getUserBankAccounts } from "@/utils/bank-account";
 
 import {
   getAccountTransactions,
   getRecentTransactions,
   getMonthlyTransactions,
+  getUserTransactions,
 } from "@/utils/transaction";
 
 import { formatCurrency } from "@/utils/currency";
 import { PATHS } from "@/routes/paths";
 
+const userAccounts = getUserBankAccounts(mockBankAccounts, mockCurrentUser.userId);
+const userTransactions = getUserTransactions(mockTransactions, userAccounts);
+
 const DetailsItem = ({ data }: { data: BankAccount[] }) => {
-  const balances = getBalancesByCurrency(data, mockTransactions);
+  const balances = getBalancesByCurrency(data, userTransactions);
 
   const highestBalanceAccount = data
     .filter((account) => account.currency === "PEN")
     .map((account) => ({
       ...account,
-      balance: getAccountBalance(account, mockTransactions),
+      balance: getAccountBalance(account, userTransactions),
     }))
     .reduce<(BankAccount & { balance: number }) | undefined>(
       (highest, account) => {
@@ -43,7 +48,7 @@ const DetailsItem = ({ data }: { data: BankAccount[] }) => {
   const accountIds = new Set(data.map((account) => account.id));
 
   const monthlyTransactions = getMonthlyTransactions(
-    mockTransactions,
+    userTransactions,
     new Date().getFullYear(),
     new Date().getMonth() + 1,
   ).filter(
@@ -126,7 +131,7 @@ const DetailsItem = ({ data }: { data: BankAccount[] }) => {
 const Details = () => {
   return (
     <div className="w-full p-6 flex justify-around gap-2 bg-white rounded-2xl shadow-md divide-x divide-[#eff2fb]">
-      <DetailsItem data={mockBankAccounts} />
+      <DetailsItem data={userAccounts} />
     </div>
   );
 };
@@ -136,9 +141,9 @@ const handleAddAccount = () => {
 };
 
 const AccountCard = ({ account }: { account: BankAccount }) => {
-  const balance = getAccountBalance(account, mockTransactions);
+  const balance = getAccountBalance(account, userTransactions);
 
-  const transactions = getAccountTransactions(mockTransactions, account.id);
+  const transactions = getAccountTransactions(userTransactions, account.id);
 
   const lastTransaction = getRecentTransactions(transactions, 1)[0];
 
@@ -220,7 +225,7 @@ const Content = () => {
           </tr>
         </thead>
         <tbody>
-          {mockBankAccounts.map((account) => (
+          {userAccounts.map((account) => (
             <AccountCard account={account} key={account.id} />
           ))}
         </tbody>
@@ -248,7 +253,7 @@ function AccountsPage() {
         </Button>
       </div>
       <Details />
-      {mockBankAccounts.length > 0 ? <Content /> : <NoContent />}
+      {userAccounts.length > 0 ? <Content /> : <NoContent />}
     </>
   );
 }

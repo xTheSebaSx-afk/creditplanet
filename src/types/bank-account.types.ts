@@ -6,4 +6,5 @@ export interface BankAccount {
   initialBalance: number;
   type: string;
   currency: Currency;
+  userId: number;
 }

@@ -3,6 +3,7 @@ import type { BankAccount } from "@/types/bank-account.types";
 export const mockBankAccounts: BankAccount[] = [
   {
     id: 1,
+    userId: 1,
     name: "BCP Personal",
     initialBalance: 1000,
     type: "Ahorros",
@@ -10,6 +11,7 @@ export const mockBankAccounts: BankAccount[] = [
   },
   {
     id: 2,
+    userId: 1,
     name: "Interbank Ahorros",
     initialBalance: 500,
     type: "Ahorros",
@@ -17,9 +19,34 @@ export const mockBankAccounts: BankAccount[] = [
   },
   {
     id: 3,
-    name: "BBVA Cuenta Corriente",
-    initialBalance: 2000,
+    userId: 1,
+    name: "BCP Dólares",
+    initialBalance: 300,
     type: "Ahorros",
-    currency: "PEN"
+    currency: "USD",
+  },
+  {
+    id: 4,
+    userId: 1,
+    name: "BBVA Sueldo",
+    initialBalance: 800,
+    type: "Sueldo",
+    currency: "PEN",
+  },
+  {
+    id: 5,
+    userId: 2,
+    name: "BCP Personal",
+    initialBalance: 1500,
+    type: "Ahorros",
+    currency: "PEN",
+  },
+  {
+    id: 6,
+    userId: 2,
+    name: "Interbank Dólares",
+    initialBalance: 450,
+    type: "Ahorros",
+    currency: "USD",
   }
 ];

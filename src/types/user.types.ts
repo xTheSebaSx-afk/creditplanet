@@ -6,4 +6,5 @@ export interface User {
   birthDate: string;
   email: string;
   gender?: Gender;
+  userId: number
 }

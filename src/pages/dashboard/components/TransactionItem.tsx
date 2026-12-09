@@ -114,12 +114,6 @@ function TransactionItem({
           <p className="text-xs text-[#86888e] truncate">
             {accountName}
           </p>
-
-          {transaction.category && (
-            <span className="text-xs text-[#86888e]">
-              {transaction.category}
-            </span>
-          )}
         </div>
       </div>
 

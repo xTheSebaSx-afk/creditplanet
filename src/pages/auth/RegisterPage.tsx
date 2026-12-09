@@ -11,7 +11,7 @@ const initialFormData: RegisterFormData = {
   email: "",
   gender: "",
   password: "",
-  confirmPassword: "",
+  confirmPassword: ""
 };
 
 const Form = () => {
@@ -146,7 +146,7 @@ function RegisterPage() {
   return (
     <main className="bg-[#edf4fc] py-5 flex items-center justify-center">
       <img
-        src="../../../public/promo.svg"
+        src="/promo.svg"
         alt="asd"
         className="w-1/2 h-screen lg:block hidden relative -top-10"
       />

@@ -10,31 +10,27 @@ import {
   getNetBalance,
   getMonthlyTransactions,
   getExpensesByCategory,
+  getUserTransactions,
 } from "@/utils/transaction";
 
-import { getTotalBalanceByCurrency } from "@/utils/bank-account";
+import { getTotalBalanceByCurrency, getUserBankAccounts } from "@/utils/bank-account";
 
 import SummaryCard from "./components/SummaryCard";
 import ExpensesChart from "./components/ExpensesChart";
 import BudgetSummary from "./components/BudgetSummary";
 import RecentTransactions from "./components/RecentTransactions";
+import { mockCurrentUser } from "@/mocks/users.mock";
 
 const DASHBOARD_YEAR = new Date().getFullYear();
 const DASHBOARD_MONTH = new Date().getMonth() + 1; // Months are zero-based in JavaScript
 const DASHBOARD_CURRENCY: Currency = "PEN";
 
 function DashboardPage() {
-  const accounts = mockBankAccounts.filter(
+  const accounts = getUserBankAccounts(mockBankAccounts, mockCurrentUser.userId).filter(
     (account) => account.currency === DASHBOARD_CURRENCY,
   );
 
-  const accountIds = new Set(
-    accounts.map((account) => account.id),
-  );
-
-  const transactions = mockTransactions.filter(
-    (transaction) => accountIds.has(transaction.accountId),
-  );
+  const transactions = getUserTransactions(mockTransactions, accounts)
 
   const monthlyTransactions = getMonthlyTransactions(
     transactions,
@@ -43,8 +39,8 @@ function DashboardPage() {
   );
 
   const totalBalance = getTotalBalanceByCurrency(
-    mockBankAccounts,
-    mockTransactions,
+    accounts,
+    transactions,
     DASHBOARD_CURRENCY,
   );
 
@@ -57,7 +53,7 @@ function DashboardPage() {
   const expensesByCategory =
     getExpensesByCategory(monthlyTransactions);
 
-  const budgets = mockBudgets.map((budget) => ({
+  const budgets = mockBudgets.filter(budget => budget.userId === mockCurrentUser.userId).map((budget) => ({
     ...budget,
     current:
       expensesByCategory.find(
@@ -127,7 +123,7 @@ function DashboardPage() {
 
         <RecentTransactions
           transactions={monthlyTransactions}
-          accounts={mockBankAccounts}
+          accounts={accounts}
         />
       </div>
     </section>

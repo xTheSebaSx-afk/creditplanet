@@ -22,7 +22,7 @@ function RecentTransactions({
   return (
     <section className="
       bg-white border border-[#E4ECF8]
-      shadow-sm rounded-3xl p-6 min-w-0
+      shadow-sm rounded-3xl p-6 min-w-0 md:h-full
     ">
       <div className="flex justify-between items-center gap-4">
         <h3 className="font-semibold">

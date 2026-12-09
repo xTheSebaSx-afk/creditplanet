@@ -4,6 +4,7 @@ import type {
 } from "@/types/transaction.types";
 
 import type { ExpenseByCategory } from "@/types/expense.types";
+import type { BankAccount } from "@/types/bank-account.types";
 
 export const TRANSACTION_LABELS: Record<TransactionType, string> = {
   income: "Ingreso",
@@ -103,5 +104,16 @@ export function getExpensesByCategory(
       category,
       amount,
     }),
+  );
+}
+
+export function getUserTransactions(
+  transactions: readonly Transaction[], //lista de todas las transacciones
+  accounts: readonly BankAccount[], //cuentas del usuario
+): Transaction[] {
+  const filtered = new Set<number>(accounts.map((account) => account.id)); //6
+  return transactions.filter(
+    (transaction) =>
+      filtered.has(transaction.accountId)
   );
 }
