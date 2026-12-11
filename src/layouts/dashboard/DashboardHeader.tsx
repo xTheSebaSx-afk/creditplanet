@@ -5,8 +5,13 @@ import { Logo, Planet } from "@/assets/icons";
 import { PATHS } from "@/routes/paths";
 
 import UserMenu from "./UserMenu";
+import type { User } from "@/types/user.types";
 
-function DashboardHeader() {
+type DashboardHeaderProps = {
+  user: User;
+}
+
+function DashboardHeader({ user }: DashboardHeaderProps) {
   return (
     <header
       className="
@@ -31,7 +36,7 @@ function DashboardHeader() {
         <Planet className="block size-10 md:hidden" />
       </Link>
 
-      <UserMenu />
+      <UserMenu user={user} />
     </header>
   );
 }

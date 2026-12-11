@@ -1,7 +1,11 @@
-
 import { ArrowDown, Bell } from "@/assets/icons";
+import type { User } from "@/types/user.types";
 
-function UserMenu() {
+type UserMenuProps = {
+  user: User
+};
+
+function UserMenu({ user }: UserMenuProps) {
   return (
     <div className="flex items-center gap-3 shrink-0">
       <Bell
@@ -20,7 +24,7 @@ function UserMenu() {
 
       <div className="hidden md:block">
         <span className="font-medium">
-          Nombre de usuario
+          {user.fullName}
         </span>
 
         <p className="text-sm text-[#8f949f]">

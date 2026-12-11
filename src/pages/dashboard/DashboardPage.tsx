@@ -20,9 +20,10 @@ import ExpensesChart from "./components/ExpensesChart";
 import BudgetSummary from "./components/BudgetSummary";
 import RecentTransactions from "./components/RecentTransactions";
 import { mockCurrentUser } from "@/mocks/users.mock";
+import dayjs from "dayjs";
 
-const DASHBOARD_YEAR = new Date().getFullYear();
-const DASHBOARD_MONTH = new Date().getMonth() + 1; // Months are zero-based in JavaScript
+const DASHBOARD_YEAR = dayjs().year(); // Current year
+const DASHBOARD_MONTH = dayjs().month() + 1; // Months are zero-based in JavaScript
 const DASHBOARD_CURRENCY: Currency = "PEN";
 
 function DashboardPage() {
@@ -72,7 +73,7 @@ function DashboardPage() {
         </h2>
 
         <span className="text-sm text-slate-500">
-          {new Date().getMonth() + 1}/{new Date().getFullYear()}
+          {dayjs().month() + 1}/{dayjs().year()}
         </span>
       </div>
 

@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 
 import type { Budget } from "@/types/budget.types";
@@ -14,15 +13,15 @@ function BudgetSummary({ budgets }: BudgetSummaryProps) {
   const budgetsToShow = budgets.slice(0, 4);
 
   return (
-    <section className="
+    <section
+      className="
       bg-white border border-[#E4ECF8]
       shadow-sm rounded-3xl p-6
       min-w-0
-    ">
+    "
+    >
       <div className="flex justify-between items-center gap-4">
-        <h3 className="font-semibold">
-          Presupuestos
-        </h3>
+        <h3 className="font-semibold">Presupuestos</h3>
 
         <Link
           to={PATHS.dashboard.budgets}
@@ -34,10 +33,7 @@ function BudgetSummary({ budgets }: BudgetSummaryProps) {
 
       <div className="mt-4 space-y-3">
         {budgetsToShow.map((budget) => (
-          <BudgetItem
-            key={budget.name}
-            budget={budget}
-          />
+          <BudgetItem key={budget.name} budget={budget} />
         ))}
 
         {budgetsToShow.length === 0 && (
