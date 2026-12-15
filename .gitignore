@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 *.zip
+/reports
 
 # Editor directories and files
 .vscode/*

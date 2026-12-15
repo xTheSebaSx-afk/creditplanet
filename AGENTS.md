@@ -177,3 +177,58 @@ For each test report, include:
 Provide a Markdown report and a structured JSON report.
 
 Never report an unexecuted test as successful.
+
+## Financial calculation contracts and validation boundaries
+
+The current development stage uses trusted mock data and does not include transaction registration forms, persistence, or backend validation.
+
+### Calculation functions
+
+Financial calculation utilities operate on valid domain data.
+
+Their responsibilities are calculation, classification, filtering, aggregation, and preservation of financial invariants.
+
+Do not introduce duplicated input validation into calculation functions unless explicitly authorized.
+
+### Preconditions
+
+Valid transactions must satisfy:
+
+- Amounts must be finite positive numbers.
+- Transaction types must be supported.
+- Source accounts must exist.
+- Transaction identifiers must be unique.
+- Internal transfers must have an existing destination account.
+- Source and destination accounts must be different.
+- Both transfer accounts must belong to the same user.
+- Both transfer accounts must use the same currency.
+
+### Testing policy
+
+Unit tests for financial calculation functions must primarily use data that satisfies their documented preconditions.
+
+Cover valid normal cases, boundary cases, empty collections, decimal precision, large values, relevant combinations, and financial invariants.
+
+Invalid inputs may be examined separately as observations, but must not be classified as calculation failures when they violate documented preconditions.
+
+When validation functionality is implemented, invalid inputs must be tested against the corresponding validation boundary.
+
+Do not invent requirements for overdrafts, maximum monetary amounts, or monetary precision policies that have not yet been defined.
+
+### Future validation architecture
+
+Client-side forms will provide immediate feedback and reusable validation.
+
+The future backend must independently validate incoming data, enforce financial domain rules, and verify authorization.
+
+Client-side validation must never be considered the final authority for data integrity.
+
+Preserve valid calculation functions without introducing unrelated responsibilities.
+
+### Repository conventions
+
+Version reusable test source files and fixtures in tests/.
+
+Ignore generated reports, coverage output, temporary screenshots, and other regenerable test artifacts.
+
+Store important architectural decisions separately from generated test reports.
