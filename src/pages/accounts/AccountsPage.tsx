@@ -5,6 +5,7 @@ import { mockCurrentUser } from "@/mocks/users.mock";
 import { mockBankAccounts } from "@/mocks/bank-accounts.mock";
 import { mockTransactions } from "@/mocks/transactions.mock";
 
+import BankAccountCard from "./components/BankAccountCard";
 import { getUserBankAccounts } from "@/utils/bank-account";
 
 import { getUserTransactions } from "@/utils/transaction";
@@ -41,10 +42,19 @@ function AccountsPage() {
             accounts={userAccounts}
             transactions={userTransactions}
           />
-          <BankAccountsTable
-            accounts={userAccounts}
-            transactions={userTransactions}
-          />
+          <div className="w-full overflow-x-auto rounded-xl border border-[#e5e9f2] my-5 hidden xl:block">
+            <BankAccountsTable
+              accounts={userAccounts}
+              transactions={userTransactions}
+            />
+          </div>
+          <div className="xl:hidden w-full grid sm:grid-cols-2 grid-cols-1 gap-3 my-5">
+            {userAccounts.map((account, id) => {
+              return (
+                <BankAccountCard account={account} transactions={userTransactions} key={id}/>
+              )
+            })}
+          </div>
         </>
       ) : (
         <BankAccountsEmptyState onAddAccount={handleAddAccount} />

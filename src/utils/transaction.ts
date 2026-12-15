@@ -5,6 +5,7 @@ import type {
 
 import type { ExpenseByCategory } from "@/types/expense.types";
 import type { BankAccount } from "@/types/bank-account.types";
+import dayjs, { FINANCIAL_TIMEZONE } from "@/config/dayjs";
 
 export const TRANSACTION_LABELS: Record<TransactionType, string> = {
   income: "Ingreso",
@@ -63,10 +64,12 @@ export function getMonthlyTransactions(
   year: number,
   month: number,
 ): Transaction[] {
-  const period = `${year}-${String(month).padStart(2, "0")}`;
-
   return transactions.filter(
-    (transaction) => transaction.date.startsWith(`${period}-`),
+    (transaction) => {
+      const formattedTime = dayjs(transaction.date).tz(FINANCIAL_TIMEZONE);
+
+      return formattedTime.year() === year && formattedTime.month()+1 == month;
+    },
   );
 }
 
@@ -77,7 +80,7 @@ export function getRecentTransactions(
   return [...transactions]
     .sort(
       (a, b) =>
-        b.date.localeCompare(a.date) || b.id - a.id,
+        dayjs(b.date).valueOf() - dayjs(a.date).valueOf() || b.id - a.id,
     )
     .slice(0, limit);
 }

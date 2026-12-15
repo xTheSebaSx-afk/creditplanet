@@ -6,7 +6,7 @@ import type { Transaction } from "@/types/transaction.types";
 import { getAccountBalance, getBalancesByCurrency } from "@/utils/bank-account";
 import { formatCurrency } from "@/utils/currency";
 import { getMonthlyTransactions } from "@/utils/transaction";
-import dayjs from "dayjs";
+import dayjs from "@/config/dayjs"
 import { Link } from "react-router-dom";
 
 type BankAccountSummaryProps = {
@@ -43,73 +43,60 @@ function BankAccountSummary({
     dayjs().month() + 1,
   );
 
+  console.log(dayjs().year())
+
   return (
     <div className="w-full">
-      <div className="w-full p-6 flex justify-around gap-2 bg-white rounded-2xl shadow-md divide-x divide-[#eff2fb]">
-        <div className="flex gap-2 items-center">
-          <Icon icon={Wallet} className="size-8" color="#0caa69" />
-
-          <div>
+      <div className="w-full px-6 py-4 grid xl:grid-cols-4 sm:grid-cols-2 grid-cols-1 gap-4 bg-white rounded-2xl shadow-md sm:divide-x divide-[#eff2fb]">
+        <div className="@container flex gap-2 justify-center relative flex-col">
+          <div className="w-full flex items-center justify-between">
             <h3 className="text-md text-[#73788c]">Saldo total en cuentas</h3>
-
-            <p className="text-2xl font-medium">
-              {formatCurrency(balances.PEN, "PEN")}
-            </p>
-
-            <p className="text-sm text-[#838a9b]">
-              {formatCurrency(balances.USD, "USD")}
-            </p>
+            <Icon icon={Wallet} className="size-4 shrink-0" color="#0caa69" />
           </div>
+          <p className="font-medium text-[clamp(1rem,9cqw,1.25rem)] wrap-anywhere">
+            {formatCurrency(balances.PEN, "PEN")}
+          </p>
+          <p className="text-sm text-[#838a9b] wrap-anywhere">
+            {formatCurrency(balances.USD, "USD")}
+          </p>
         </div>
-
-        <div className="flex gap-2 items-center">
-          <Icon icon={Bank} className="size-8" color="#0caa69" />
-
-          <div>
+        <div className="flex justify-center flex-col items-start">
+          <div className="w-full flex items-center justify-between">
             <h3 className="text-md text-[#73788c]">Total de cuentas</h3>
-
-            <p className="text-2xl font-medium">{accounts.length}</p>
-
-            <p className="text-[#838a9b] text-sm">Cuentas registradas</p>
+            <Icon icon={Card} className="size-4 shrink-0" color="#226bf2" />
           </div>
+          <p className="text-xl font-medium">{accounts.length}</p>
+          <p className="text-[#838a9b] text-sm">Cuentas registradas</p>
         </div>
-
-        <div className="flex gap-2 items-center">
-          <Icon icon={Card} className="size-8" color="#0caa69" />
-
-          <div>
+        <div className="flex gap-2 items-start min-w-0 flex-col justify-center">
+          <div className="w-full flex items-center justify-between">
             <h3 className="text-md text-[#73788c]">Mayor saldo en PEN</h3>
-
-            <p className="text-xl font-medium">
-              {highestBalanceAccount?.name ?? "Sin cuentas"}
-            </p>
-
-            <p className="text-sm text-[#838a9b]">
-              {highestBalanceAccount
-                ? formatCurrency(highestBalanceAccount.balance)
-                : "—"}
-            </p>
+            <Icon icon={Bank} className="size-4 shrink-0" color="#226bf2" />
           </div>
+          <p className="max-w-full text-xl font-medium wrap-anywhere">
+            {highestBalanceAccount?.name ?? "Sin cuentas"}
+          </p>
+          <p className="text-sm text-[#838a9b] wrap-anywhere">
+            {highestBalanceAccount
+              ? formatCurrency(highestBalanceAccount.balance)
+              : "—"}
+          </p>
         </div>
-
-        <div className="flex gap-2 items-center">
-          <Icon icon={Changes} className="size-8" color="#0caa69" />
-
-          <div>
+        <div className="flex gap-2 items-start min-w-0 flex-col justify-center">
+          <div className="w-full flex items-center justify-between">
             <h3 className="text-md text-[#73788c]">
-              Movimientos de {dayjs(Date.now()).format("MMMM YY").toLowerCase()}
+              Movimientos de {dayjs().format("MMMM YY").toLowerCase()}
             </h3>
-
-            <p className="text-2xl font-medium">{monthlyTransactions.length}</p>
-
-            <Link
-              to={PATHS.dashboard.transactions}
-              className="block text-sm font-medium text-[#0d47fe]"
-            >
-              Ver movimientos
-              <Arrow className="inline size-5" />
-            </Link>
+            <Icon icon={Changes} className="size-4 shrink-0" color="#226bf2" />
           </div>
+          <p className="text-xl font-medium">{monthlyTransactions.length}</p>
+          <Link
+            to={PATHS.dashboard.transactions}
+            className="block text-sm font-medium text-[#0d47fe]"
+          >
+            Ver movimientos
+            <Arrow className="inline size-5" />
+          </Link>
         </div>
       </div>
     </div>

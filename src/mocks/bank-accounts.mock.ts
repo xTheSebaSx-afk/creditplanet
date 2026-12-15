@@ -1,3 +1,4 @@
+
 import type { BankAccount } from "@/types/bank-account.types";
 
 export const mockBankAccounts: BankAccount[] = [
@@ -48,5 +49,5 @@ export const mockBankAccounts: BankAccount[] = [
     initialBalance: 450,
     type: "Ahorros",
     currency: "USD",
-  }
+  },
 ];
