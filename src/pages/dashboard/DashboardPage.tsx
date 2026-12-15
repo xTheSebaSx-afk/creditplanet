@@ -13,25 +13,29 @@ import {
   getUserTransactions,
 } from "@/utils/transaction";
 
-import { getTotalBalanceByCurrency, getUserBankAccounts } from "@/utils/bank-account";
+import {
+  getTotalBalanceByCurrency,
+  getUserBankAccounts,
+} from "@/utils/bank-account";
 
 import SummaryCard from "./components/SummaryCard";
 import ExpensesChart from "./components/ExpensesChart";
 import BudgetSummary from "./components/BudgetSummary";
 import RecentTransactions from "./components/RecentTransactions";
 import { mockCurrentUser } from "@/mocks/users.mock";
-import dayjs from "dayjs";
-
-const DASHBOARD_YEAR = dayjs().year(); // Current year
-const DASHBOARD_MONTH = dayjs().month() + 1; // Months are zero-based in JavaScript
-const DASHBOARD_CURRENCY: Currency = "PEN";
+import { getFinancialDate } from "@/utils/date";
 
 function DashboardPage() {
-  const accounts = getUserBankAccounts(mockBankAccounts, mockCurrentUser.userId).filter(
-    (account) => account.currency === DASHBOARD_CURRENCY,
-  );
+  const DASHBOARD_YEAR = getFinancialDate().year();
+  const DASHBOARD_MONTH = getFinancialDate().month() + 1;
+  const DASHBOARD_CURRENCY: Currency = "PEN";
 
-  const transactions = getUserTransactions(mockTransactions, accounts)
+  const accounts = getUserBankAccounts(
+    mockBankAccounts,
+    mockCurrentUser.userId,
+  ).filter((account) => account.currency === DASHBOARD_CURRENCY);
+
+  const transactions = getUserTransactions(mockTransactions, accounts);
 
   const monthlyTransactions = getMonthlyTransactions(
     transactions,
@@ -51,36 +55,38 @@ function DashboardPage() {
 
   const netBalance = getNetBalance(monthlyTransactions);
 
-  const expensesByCategory =
-    getExpensesByCategory(monthlyTransactions);
+  const expensesByCategory = getExpensesByCategory(monthlyTransactions);
 
-  const budgets = mockBudgets.filter(budget => budget.userId === mockCurrentUser.userId).map((budget) => ({
-    ...budget,
-    current:
-      expensesByCategory.find(
-        (expense) => expense.category === budget.name,
-      )?.amount ?? 0,
-  }));
+  const budgets = mockBudgets
+    .filter((budget) => budget.userId === mockCurrentUser.userId)
+    .map((budget) => ({
+      ...budget,
+      current:
+        expensesByCategory.find((expense) => expense.category === budget.name)
+          ?.amount ?? 0,
+    }));
 
   return (
     <section className="space-y-4">
-      <div className="
+      <div
+        className="
         flex justify-between items-center
         flex-wrap gap-3
-      ">
-        <h2 className="text-xl font-semibold">
-          Resumen
-        </h2>
+      "
+      >
+        <h2 className="text-xl font-semibold">Resumen</h2>
 
         <span className="text-sm text-slate-500">
-          {dayjs().month() + 1}/{dayjs().year()}
+          {getFinancialDate().month() + 1}/{getFinancialDate().year()}
         </span>
       </div>
 
-      <ul className="
+      <ul
+        className="
         grid grid-cols-1 sm:grid-cols-2
         xl:grid-cols-4 gap-4
-      ">
+      "
+      >
         <SummaryCard
           title="Saldo actual en cuentas"
           amount={totalBalance}
@@ -110,16 +116,15 @@ function DashboardPage() {
         />
       </ul>
 
-      <ExpensesChart
-        data={expensesByCategory}
-        currency={DASHBOARD_CURRENCY}
-      />
+      <ExpensesChart data={expensesByCategory} currency={DASHBOARD_CURRENCY} />
 
-      <div className="
+      <div
+        className="
         grid grid-cols-1
         xl:grid-cols-2 gap-4
         items-start
-      ">
+      "
+      >
         <BudgetSummary budgets={budgets} />
 
         <RecentTransactions

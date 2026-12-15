@@ -8,7 +8,7 @@ import {
   getAccountTransactions,
   getRecentTransactions,
 } from "@/utils/transaction";
-import dayjs from "dayjs";
+import { formatDate } from "@/utils/date";
 
 type BankAccountCardProps = {
   account: BankAccount;
@@ -55,7 +55,7 @@ function BankAccountCard({ account, transactions }: BankAccountCardProps) {
       <div className="px-4 py-4">
         {lastTransaction ? (
           <div className="text-xs">
-            <p>{dayjs(lastTransaction.date).format("DD/MM/YYYY")}</p>
+            <p>{formatDate(lastTransaction.date)}</p>
             <p className="text-[#73788c] wrap-anywhere">{lastTransaction.description}</p>
           </div>
         ) : (

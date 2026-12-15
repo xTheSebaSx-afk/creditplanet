@@ -6,7 +6,7 @@ import type { Transaction } from "@/types/transaction.types";
 import { getAccountBalance, getBalancesByCurrency } from "@/utils/bank-account";
 import { formatCurrency } from "@/utils/currency";
 import { getMonthlyTransactions } from "@/utils/transaction";
-import dayjs from "@/config/dayjs"
+import { getFinancialDate } from "@/utils/date"
 import { Link } from "react-router-dom";
 
 type BankAccountSummaryProps = {
@@ -37,13 +37,13 @@ function BankAccountSummary({
       undefined,
     );
 
+    const actualTime = getFinancialDate()
+
   const monthlyTransactions = getMonthlyTransactions(
     transactions,
-    dayjs().year(),
-    dayjs().month() + 1,
+    actualTime.year(),
+    actualTime.month() + 1,
   );
-
-  console.log(dayjs().year())
 
   return (
     <div className="w-full">
@@ -85,7 +85,7 @@ function BankAccountSummary({
         <div className="flex gap-2 items-start min-w-0 flex-col justify-center">
           <div className="w-full flex items-center justify-between">
             <h3 className="text-md text-[#73788c]">
-              Movimientos de {dayjs().format("MMMM YY").toLowerCase()}
+              Movimientos de {actualTime.format("MMMM YY").toLowerCase()}
             </h3>
             <Icon icon={Changes} className="size-4 shrink-0" color="#226bf2" />
           </div>

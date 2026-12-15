@@ -1,4 +1,3 @@
-
 import type { Transaction } from "@/types/transaction.types";
 
 export const mockTransactions: Transaction[] = [
@@ -110,7 +109,7 @@ export const mockTransactions: Transaction[] = [
     accountId: 1,
     type: "expense",
     amount: 180,
-    date: "2027-01-01T04:30:00Z",
+    date: "2026-12-08T02:15:00Z",
     category: "Educación",
     description: "Transferencia externa por curso virtual",
   },
@@ -222,15 +221,6 @@ export const mockTransactions: Transaction[] = [
     date: "2026-12-08T00:25:00Z",
     category: "Educación",
     description: "Pago a proveedor externo por libro digital",
-  },
-  {
-    id: 37,
-    accountId: 1,
-    type: "expense",
-    amount: 200,
-    date: "2026-12-15T00:16:51.000Z",
-    category: "Educacion",
-    description: "Prueba"
   },
 
   // BBVA Sueldo - PEN

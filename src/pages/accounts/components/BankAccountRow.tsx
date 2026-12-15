@@ -8,7 +8,7 @@ import {
   getAccountTransactions,
   getRecentTransactions,
 } from "@/utils/transaction";
-import dayjs from "dayjs";
+import { formatDate } from "@/utils/date";
 
 type BankAccountRowProps = {
   account: BankAccount;
@@ -50,7 +50,7 @@ function BankAccountRow({ account, transactions }: BankAccountRowProps) {
       <td className="px-4 py-4">
         {lastTransaction ? (
           <div className="text-xs">
-            <p>{dayjs(lastTransaction.date).format("DD/MM/YYYY HH:mm")}</p>
+            <p>{formatDate(lastTransaction.date)}</p>
             <p className="text-[#73788c] wrap-anywhere">{lastTransaction.description}</p>
           </div>
         ) : (
