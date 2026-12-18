@@ -116,7 +116,18 @@ const sets=[
 for(const [key,items,want] of sets){
   const list=items.map(([type,v],i)=>make(type,v,i+1))
   check('IND-'+key,stats,list,want,totals)
-  check('NET-'+key,tx+':43-47',list,true,l=>getNetBalance(l)===getTotalIncome(l)-getTotalExpenses(l))
+  if (key === 'large') {
+    // Independent integer oracle. Object comparison in check() is strict.
+    const expectedCents = 987654321098 - 987654321097
+    check('NET-large', tx+':28-58', list, {
+      income: 9876543210.98, expense: 9876543210.97, net: 0.01, netCents: expectedCents
+    }, transactions => {
+      const [income, expense, net] = totals(transactions)
+      return { income, expense, net, netCents: net * 100 }
+    })
+  } else {
+    check('NET-'+key,tx+':43-47',list,true,l=>getNetBalance(l)===getTotalIncome(l)-getTotalExpenses(l))
+  }
 }
 for(const value of [0.01,250.35,500]){
   const pair=accounts.slice(0,2)

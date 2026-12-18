@@ -6,6 +6,7 @@ import type {
 import type { Transaction } from "@/types/transaction.types";
 
 import { getAccountTransactions } from "./transaction";
+import { fromMinorUnits, toMinorUnits } from "./currency";
 
 export function getTransactionImpact(
   transaction: Transaction,
@@ -47,11 +48,12 @@ export function getAccountBalance(
     account.id,
   );
 
-  return accountTransactions.reduce(
+  const balance = accountTransactions.reduce(
     (balance, transaction) =>
-      balance + getTransactionImpact(transaction, account.id),
-    account.initialBalance,
+      balance + toMinorUnits(getTransactionImpact(transaction, account.id)),
+    toMinorUnits(account.initialBalance),
   );
+  return fromMinorUnits(balance);
 }
 
 export function getTotalBalanceByCurrency(
@@ -59,13 +61,14 @@ export function getTotalBalanceByCurrency(
   transactions: readonly Transaction[],
   currency: Currency,
 ): number {
-  return accounts
+  const minorBalance = accounts
     .filter((account) => account.currency === currency)
     .reduce(
       (total, account) =>
-        total + getAccountBalance(account, transactions),
+        total + toMinorUnits(getAccountBalance(account, transactions)),
       0,
     );
+  return fromMinorUnits(minorBalance);
 }
 
 export function getBalancesByCurrency(

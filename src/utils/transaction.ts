@@ -7,6 +7,7 @@ import type { ExpenseByCategory } from "@/types/expense.types";
 import type { BankAccount } from "@/types/bank-account.types";
 import dayjs from "@/config/dayjs";
 import { getFinancialDate } from "./date";
+import { fromMinorUnits, toMinorUnits } from "./currency";
 
 export const TRANSACTION_LABELS: Record<TransactionType, string> = {
   income: "Ingreso",
@@ -27,23 +28,33 @@ export function isExpense(transaction: Transaction): boolean {
 export function getTotalIncome(
   transactions: readonly Transaction[],
 ): number {
-  return transactions
+  const minorBalance = transactions
     .filter(isIncome)
-    .reduce((total, transaction) => total + transaction.amount, 0);
+    .reduce((total, transaction) => total + toMinorUnits(transaction.amount), 0);
+
+  return fromMinorUnits(minorBalance);
 }
 
 export function getTotalExpenses(
   transactions: readonly Transaction[],
 ): number {
-  return transactions
+  const minorBalance = transactions
     .filter(isExpense)
-    .reduce((total, transaction) => total + transaction.amount, 0);
+    .reduce((total, transaction) => total + toMinorUnits(transaction.amount), 0);
+
+  return fromMinorUnits(minorBalance);
 }
 
 export function getNetBalance(
   transactions: readonly Transaction[],
 ): number {
-  return getTotalIncome(transactions) - getTotalExpenses(transactions);
+
+  const totalIncome = toMinorUnits(getTotalIncome(transactions))
+  const totalExpense = toMinorUnits(getTotalExpenses(transactions))
+
+  const res = fromMinorUnits(totalIncome - totalExpense);
+
+  return res;
 }
 
 export function getAccountTransactions(
@@ -69,7 +80,7 @@ export function getMonthlyTransactions(
     (transaction) => {
       const financialTime = getFinancialDate(transaction.date);
 
-      return financialTime.year() === year && financialTime.month()+1 === month;
+      return financialTime.year() === year && financialTime.month() + 1 === month;
     },
   );
 }
@@ -98,7 +109,7 @@ export function getExpensesByCategory(
 
     expenses.set(
       category,
-      (expenses.get(category) ?? 0) + transaction.amount,
+      (expenses.get(category) ?? 0) + toMinorUnits(transaction.amount),
     );
   }
 
@@ -106,7 +117,7 @@ export function getExpensesByCategory(
     expenses,
     ([category, amount]) => ({
       category,
-      amount,
+      amount: fromMinorUnits(amount),
     }),
   );
 }
