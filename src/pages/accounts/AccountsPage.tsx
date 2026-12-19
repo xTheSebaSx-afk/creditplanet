@@ -1,7 +1,7 @@
 import { Bank } from "@/assets/icons";
 import { Button } from "@/components/ui";
 
-import { mockCurrentUser } from "@/mocks/users.mock";
+import useAuth from "@/contexts/auth/useAuth";
 import { mockBankAccounts } from "@/mocks/bank-accounts.mock";
 import { mockTransactions } from "@/mocks/transactions.mock";
 
@@ -15,9 +15,12 @@ import BankAccountsTable from "./components/BankAccountsTable";
 import BankAccountsEmptyState from "./components/BankAccountsEmptyState";
 
 function AccountsPage() {
+
+  const { user } = useAuth(); 
+
   const userAccounts = getUserBankAccounts(
     mockBankAccounts,
-    mockCurrentUser.userId,
+    user.userId,
   );
   const userTransactions = getUserTransactions(mockTransactions, userAccounts);
 
@@ -51,8 +54,12 @@ function AccountsPage() {
           <div className="xl:hidden w-full grid sm:grid-cols-2 grid-cols-1 gap-3 my-5">
             {userAccounts.map((account, id) => {
               return (
-                <BankAccountCard account={account} transactions={userTransactions} key={id}/>
-              )
+                <BankAccountCard
+                  account={account}
+                  transactions={userTransactions}
+                  key={id}
+                />
+              );
             })}
           </div>
         </>

@@ -1,13 +1,14 @@
 import { Outlet } from "react-router-dom";
-
-import { mockCurrentUser } from "@/mocks/users.mock";
+import useAuth from "@/contexts/auth/useAuth";
 import DashboardHeader from "./DashboardHeader";
 import DashboardNav from "./DashboardNav";
 
 function DashboardLayout() {
+  const { user } = useAuth();
+
   return (
     <div className="flex h-dvh flex-col">
-      <DashboardHeader user={mockCurrentUser} />
+      <DashboardHeader user={user} />
 
       <div
         className="

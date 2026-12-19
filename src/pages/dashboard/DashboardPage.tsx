@@ -22,7 +22,7 @@ import SummaryCard from "./components/SummaryCard";
 import ExpensesChart from "./components/ExpensesChart";
 import BudgetSummary from "./components/BudgetSummary";
 import RecentTransactions from "./components/RecentTransactions";
-import { mockCurrentUser } from "@/mocks/users.mock";
+import useAuth from "@/contexts/auth/useAuth";
 import { getFinancialDate } from "@/utils/date";
 
 function DashboardPage() {
@@ -30,9 +30,11 @@ function DashboardPage() {
   const DASHBOARD_MONTH = getFinancialDate().month() + 1;
   const DASHBOARD_CURRENCY: Currency = "PEN";
 
+  const { user } = useAuth();
+
   const accounts = getUserBankAccounts(
     mockBankAccounts,
-    mockCurrentUser.userId,
+    user.userId,
   ).filter((account) => account.currency === DASHBOARD_CURRENCY);
 
   const transactions = getUserTransactions(mockTransactions, accounts);
@@ -58,7 +60,7 @@ function DashboardPage() {
   const expensesByCategory = getExpensesByCategory(monthlyTransactions);
 
   const budgets = mockBudgets
-    .filter((budget) => budget.userId === mockCurrentUser.userId)
+    .filter((budget) => budget.userId === user.userId)
     .map((budget) => ({
       ...budget,
       current:
