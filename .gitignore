@@ -1,0 +1,16 @@
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Root IDE settings
+/.idea/
+/.vscode/
+
+# Generated development files
+/.github/modernize/
+/reports/
+
+# Root environment variables
+/.env
+/.env.*
+!/.env.example
