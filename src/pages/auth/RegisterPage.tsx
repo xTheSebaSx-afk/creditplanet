@@ -42,7 +42,7 @@ const Form = () => {
   return (
     <form
       onSubmit={(e) => handleSubmit(e)}
-      className="bg-surface p-2 shadow-lg flex flex-col items-center min-h-full max-h-max py-7 px-10 lg:w-2/3"
+      className="bg-surface p-2 shadow-lg flex flex-col items-center min-h-full max-h-max py-7 px-4 sm:px-10 lg:w-2/3"
     >
       <h1 className="text-xl lg:text-2xl font-bold text-center">
         Crea tu cuenta
@@ -147,10 +147,10 @@ function RegisterPage() {
     <main className="bg-primary-soft py-5 flex items-center justify-center">
       <img
         src="/promo.svg"
-        alt="asd"
+        alt=""
         className="w-1/2 h-screen lg:block hidden relative -top-10"
       />
-      <section className="lg:w-2/3 md:w-1/2 w-4/5 h-4/5 lg:flex justify-center">
+      <section className="lg:w-2/3 md:w-1/2 w-[92%] sm:w-4/5 min-w-0 lg:flex justify-center">
         <Form />
       </section>
     </main>

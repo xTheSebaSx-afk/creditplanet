@@ -3,8 +3,8 @@ import { Logo } from "@icons";
 function LandingFooter() {
   return (
     <footer className="bg-[#021a37] text-[#dfe2e6] py-8">
-      <ul className="w-full flex justify-around items-start m-auto">
-        <li className="">
+      <ul className="w-full grid grid-cols-2 gap-5 px-4 sm:flex sm:justify-around items-start m-auto">
+        <li className="col-span-2">
           <Logo className="w-40" color1="#fff" color2="#fff" />
           <p className="text-[#5c677c] text-[12px]">
             Tu dinero. tus decisiones,

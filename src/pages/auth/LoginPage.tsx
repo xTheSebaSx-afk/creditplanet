@@ -33,7 +33,7 @@ const Form = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-surface p-2 shadow-lg flex flex-col items-center min-h-full max-h-max py-15 px-10 lg:w-2/3"
+      className="bg-surface p-2 shadow-lg flex flex-col items-center min-h-full max-h-max py-8 sm:py-15 px-4 sm:px-10 lg:w-2/3"
     >
       <h1 className="text-xl lg:text-2xl font-bold text-center">
         Bienvenido a CreditPlanet
@@ -59,9 +59,9 @@ const Form = () => {
         icon={<Lock className="size-7" color="var(--color-muted)" />}
         onChange={(e) => setPassword(e.target.value)}
       />
-      <div className="flex items-center justify-between w-full my-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 w-full my-2">
         <div className="flex items-center gap-2">
-          <input type="checkbox" className="size-5" />{" "}
+          <input type="checkbox" aria-label="Recuérdame" className="size-6" />{" "}
           <p className="text-sm text-muted">Recuérdame</p>
         </div>
         <div className="w-max">
@@ -85,7 +85,7 @@ const Form = () => {
       </p>
       {errors.length > 0 && (
         <>
-          <p className="text-center text-sm mt-3 text-action-danger">{errors}</p>
+          <p role="alert" className="text-center text-sm mt-3 text-action-danger">{errors}</p>
         </>
       )}
     </form>
@@ -98,13 +98,13 @@ function LoginPage() {
   });
 
   return (
-    <main className="bg-primary-soft h-screen flex items-center justify-center">
+    <main className="bg-primary-soft min-h-dvh py-5 flex items-center justify-center">
       <img
         src="/promo.svg"
-        alt="asd"
+        alt=""
         className="w-1/2 h-screen lg:block hidden relative -top-10"
       />
-      <section className="lg:w-2/3 md:w-1/2 w-4/5 h-4/5 lg:flex justify-center">
+      <section className="lg:w-2/3 md:w-1/2 w-[92%] sm:w-4/5 min-w-0 lg:flex justify-center">
         <Form />
       </section>
     </main>

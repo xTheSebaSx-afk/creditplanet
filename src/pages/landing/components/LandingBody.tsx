@@ -26,7 +26,7 @@ const StatCard = ({
   subtitle: string;
 }) => {
   return (
-    <div className=" flex items-center justify-center py-2 md:border-r md:last:border-r-0 border-slate-300">
+    <div className="flex flex-col sm:flex-row items-center text-center sm:text-left justify-center py-2 md:border-r md:last:border-r-0 border-slate-300">
       {icon}
       <div>
         <span className="font-bold text-xl md:text-2xl">{title}</span>
@@ -41,7 +41,7 @@ const Stats = () => {
     {
       icon: (
         <People
-          className="size-10 md:size-12 m-5"
+          className="size-10 md:size-12 shrink-0 m-2 xl:m-5"
           color="var(--color-primary)"
         />
       ),
@@ -50,7 +50,7 @@ const Stats = () => {
     },
     {
       icon: (
-        <Stat className="size-10 md:size-12 m-5" color="var(--color-primary)" />
+        <Stat className="size-10 md:size-12 shrink-0 m-2 xl:m-5" color="var(--color-primary)" />
       ),
       title: "1M+",
       subtitle: "Movimientos registrados",
@@ -58,7 +58,7 @@ const Stats = () => {
     {
       icon: (
         <Verify
-          className="size-10 md:size-12 m-5"
+          className="size-10 md:size-12 shrink-0 m-2 xl:m-5"
           color="var(--color-primary)"
         />
       ),
@@ -110,36 +110,36 @@ const DetailCard = ({
 const Details = () => {
   const details = [
     {
-      icon: <Bank className="size-10 md:size-12 m-5" color="#1cc089" />,
+      icon: <Bank className="size-10 md:size-12 shrink-0 m-2 xl:m-5" color="#1cc089" />,
       title: "Múltiples cuentas",
       subtitle:
         "Agrega todas tus cuentas bancarias y controla tu dinero fácilmente.",
     },
     {
-      icon: <Bar className="size-10 md:size-12 m-5" color="#2288fb" />,
+      icon: <Bar className="size-10 md:size-12 shrink-0 m-2 xl:m-5" color="#2288fb" />,
       title: "Dashboard completo",
       subtitle:
         "Visualiza de un vistaso tus ingresos, gastos y presupuestos en tiempo real",
     },
     {
-      icon: <PieChart className="size-10 md:size-12 m-5" color="#8160e6" />,
+      icon: <PieChart className="size-10 md:size-12 shrink-0 m-2 xl:m-5" color="#8160e6" />,
       title: "Presupuestos",
       subtitle:
         "Define límites diarios o mensuales y mantén tus finanzas bajo control.",
     },
     {
-      icon: <File className="size-10 md:size-12 m-5" color="#fc8e22" />,
+      icon: <File className="size-10 md:size-12 shrink-0 m-2 xl:m-5" color="#fc8e22" />,
       title: "Reportes detallados",
       subtitle:
         "Gráficos y estadísticas que te ayudan a entender tus hábitos financieros,",
     },
     {
-      icon: <Lock className="size-10 md:size-12 m-5" color="#24bd9a" />,
+      icon: <Lock className="size-10 md:size-12 shrink-0 m-2 xl:m-5" color="#24bd9a" />,
       title: "Seguridad garantizada",
       subtitle: "Tus datos protegidos con tecnología de última generación",
     },
     {
-      icon: <Mobile className="size-10 md:size-12 m-5" color="#7351e2" />,
+      icon: <Mobile className="size-10 md:size-12 shrink-0 m-2 xl:m-5" color="#7351e2" />,
       title: "Accesible en cualquier lugar",
       subtitle: "Disponible en computadoras, tablets y dispositivos móviles",
     },
@@ -155,7 +155,7 @@ const Details = () => {
           Herramientas simples, poderosas y diseñadas para ti
         </p>
       </div>
-      <div className="grid grid-cols-2 lg:grid-cols-3 md:grid-rows-2 gap-4 m-auto w-[90%] mt-8">
+      <div className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-3 md:grid-rows-2 gap-4 m-auto w-[90%] mt-8">
         {details.map((detail, index) => (
           <DetailCard
             key={index}
@@ -184,7 +184,7 @@ const Promo = () => {
       </div>
       <img
         src="./details.png"
-        alt="details.png"
+        alt="Indicadores y distribución de gastos del panel financiero"
         className="w-full max-w-md lg:h-70 lg:w-140 h-55 rounded-3xl rounded-tl-none mt-8 lg:mt-0 lg:ml-8"
       />
     </section>

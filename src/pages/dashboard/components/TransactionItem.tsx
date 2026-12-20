@@ -95,10 +95,10 @@ function TransactionItem({
 
   return (
     <div className="
-      flex justify-between items-center
+      flex flex-wrap justify-between items-center
       gap-3 py-3
     ">
-      <div className="flex items-center min-w-0">
+      <div className="flex items-center min-w-0 flex-1 basis-36">
         <Icon
           icon={TransactionIcon}
           className="size-5 md:size-6"
@@ -107,17 +107,17 @@ function TransactionItem({
         />
 
         <div className="min-w-0">
-          <p className="font-medium text-sm truncate">
+          <p className="font-medium text-sm wrap-anywhere">
             {transaction.description}
           </p>
 
-          <p className="text-xs text-muted truncate">
+          <p className="text-xs text-muted wrap-anywhere">
             {accountName}
           </p>
         </div>
       </div>
 
-      <div className="text-right shrink-0">
+      <div className="ml-auto text-right shrink-0">
         <p className={`font-semibold text-sm ${styles.text}`}>
           {sign}
           {account

@@ -74,8 +74,8 @@ export default function ExpensesChart({ data, currency="PEN" }: ExpensesChartPro
                 data={chartData}
                 dataKey="amount"
                 nameKey="category"
-                innerRadius={50}
-                outerRadius={80}
+                innerRadius={68}
+                outerRadius={98}
                 paddingAngle={4}
                 stroke="#fff"
                 strokeWidth={3}
@@ -94,17 +94,17 @@ export default function ExpensesChart({ data, currency="PEN" }: ExpensesChartPro
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
             <span className="text-xs text-muted">Total</span>
 
-            <span className="text-sm font-bold text-slate-800">
+            <span className="max-w-32 text-center text-xs leading-tight tabular-nums font-bold text-slate-800 wrap-anywhere">
               {formatCurrency(total, currency)}
             </span>
           </div>
         </div>
-        <div className="flex-1 w-full space-y-5">
+        <div className="flex-1 basis-72 min-w-0 w-full space-y-5">
           {chartData.map((item, index) => {
             const percentage = total > 0 ? (item.amount / total) * 100 : 0;
             return (
               <div key={item.category}>
-                <div className="flex justify-between items-center">
+                <div className="flex flex-wrap gap-x-3 justify-between items-center">
                   <div className="flex items-center gap-3">
                     <span
                       className="size-3 rounded-full"
@@ -114,7 +114,7 @@ export default function ExpensesChart({ data, currency="PEN" }: ExpensesChartPro
                       {item.category}
                     </span>
                   </div>
-                  <div className="text-right">
+                  <div className="ml-auto text-right">
                     <p className="font-semibold">
                       {formatCurrency(item.amount, currency)}
                     </p>

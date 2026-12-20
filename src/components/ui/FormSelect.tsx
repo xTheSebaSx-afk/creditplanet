@@ -30,9 +30,9 @@ function FormSelect({
 
       <div
         className="
-          flex items-center gap-3
+          flex items-center gap-2 sm:gap-3
           border border-input-border
-          rounded-lg px-4 py-3
+          rounded-lg px-3 sm:px-4 py-3
           focus-within:border-primary
           focus-within:ring-2
           focus-within:ring-primary/20
