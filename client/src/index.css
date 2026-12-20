@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@layer base {
+  h2 {
+    @apply text-2xl lg:text-3xl font-semibold;
+  }
+
+}
+
+@theme static {
+  --color-primary: #2563eb;
+  --color-surface: #ffffff;
+  --color-background: #f5f8fd;
+  --color-header: #eff2fb;
+  --color-border: #e5e9f2;
+  --color-muted: #73788c;
+  --color-secondary: #496dfc;
+  --color-secondary-border: #99b1fd;
+  --color-accent: #2c5df4;
+  --color-surface-soft: #fdfdff;
+  --color-action-danger: #ff2d00;
+  --color-primary-soft: #edf4fc;
+  --color-input-border: #d3d7e0;
+  --color-icon-background: #edefff;
+  --color-balance-soft: #eff3fc;
+  --color-balance-border: #dce6fc;
+  --color-income-soft: #edf9f3;
+  --color-income-border: #c7e4db;
+  --color-expense-soft: #fde6e5;
+  --color-expense-border: #fbccc8;
+  --color-net-soft: #edf7ff;
+  --color-net-border: #cce7fc;
+  --color-income: #16a34a;
+  --color-expense: #ef4444;
+  --color-transfer: #0759f0;
+  --color-deposit: #0284c7;
+  --color-withdrawal: #64748b;
+  --color-budget-success: #01b56b;
+  --color-positive-accent: #0caa69;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+/* Fondo */
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Barra */
+::-webkit-scrollbar-thumb {
+  background: #d5dbea;
+  border-radius: 999px;
+}
+
+/* Cuando pasas el mouse */
+::-webkit-scrollbar-thumb:hover {
+  background: #b8c1d6;
+}
+
+html {
+  scroll-behavior: smooth;
+}

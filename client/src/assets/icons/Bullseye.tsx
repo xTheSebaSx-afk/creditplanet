@@ -1,0 +1,45 @@
+import type { SVGProps } from "react";
+
+function Bullseye({
+  color = "currentColor",
+  ...props
+}: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      {...props}
+    >
+      <g className="bullseye-outline">
+        <g fill={color}>
+          <path
+            fillRule="evenodd"
+            d="M12.26 2.948a1 1 0 0 1-.916 1.079a8 8 0 1 0 8.504 9.527a1 1 0 1 1 1.962.389a10 10 0 1 1-10.63-11.91a1 1 0 0 1 1.08.915"
+            clipRule="evenodd"
+          ></path>
+          <path
+            fillRule="evenodd"
+            d="M11.129 6.976a1 1 0 0 1-.572 1.293a4 4 0 1 0 4.88 5.779a1 1 0 1 1 1.717 1.024a6 6 0 1 1-7.319-8.668a1 1 0 0 1 1.294.572"
+            clipRule="evenodd"
+          ></path>
+          <path
+            fillRule="evenodd"
+            d="M16.26 8.35a1 1 0 0 1-.11 1.41l-3.5 3a1 1 0 1 1-1.3-1.52l3.5-3a1 1 0 0 1 1.41.11"
+            clipRule="evenodd"
+          ></path>
+          <path d="M11.5 11a1.5 1.5 0 1 1 0 3a1.5 1.5 0 0 1 0-3"></path>
+          <path
+            fillRule="evenodd"
+            d="m16.627 8.017l1.055.476l.506-.361a2.6 2.6 0 0 1-1.161-1.629l-.506.361zm1.077-4.453a.6.6 0 0 1 .941.395l.324 2.058a.6.6 0 0 0 .311.437l1.84.976a.6.6 0 0 1 .068 1.018l-3 2.14a.6.6 0 0 1-.595.059l-2.532-1.142a.6.6 0 0 1-.351-.492l-.255-2.766a.6.6 0 0 1 .25-.544z"
+            clipRule="evenodd"
+          ></path>
+        </g>
+      </g>
+    </svg>
+  );
+};
+
+export default Bullseye;
