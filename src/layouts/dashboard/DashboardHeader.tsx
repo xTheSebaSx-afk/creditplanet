@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom";
 
-import { Logo, Planet } from "@/assets/icons";
+import { Logo, Planet } from "@icons";
 import { PATHS } from "@/routes/paths";
 
 import UserMenu from "./UserMenu";

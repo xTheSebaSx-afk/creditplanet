@@ -1,18 +1,18 @@
 import { Route, Routes } from "react-router-dom";
 
-import LandingPage from "@/pages/landing/LandingPage";
-import LoginPage from "@/pages/auth/LoginPage";
-import RegisterPage from "@/pages/auth/RegisterPage";
+import LandingPage from "@pages/landing/LandingPage";
+import LoginPage from "@pages/auth/LoginPage";
+import RegisterPage from "@pages/auth/RegisterPage";
 
 import { DashboardLayout } from "@/layouts/dashboard";
 
-import DashboardPage from "@/pages/dashboard/DashboardPage";
-import AccountsPage from "@/pages/accounts/AccountsPage";
-import TransactionsPage from "@/pages/transactions/TransactionsPage";
-import BudgetsPage from "@/pages/budgets/BudgetsPage";
-import ReportsPage from "@/pages/reports/ReportsPage";
-import CategoriesPage from "@/pages/categories/CategoriesPage";
-import SettingsPage from "@/pages/settings/SettingsPage";
+import DashboardPage from "@pages/dashboard/DashboardPage";
+import AccountsPage from "@pages/accounts/AccountsPage";
+import TransactionsPage from "@pages/transactions/TransactionsPage";
+import BudgetsPage from "@pages/budgets/BudgetsPage";
+import ReportsPage from "@pages/reports/ReportsPage";
+import CategoriesPage from "@pages/categories/CategoriesPage";
+import SettingsPage from "@pages/settings/SettingsPage";
 
 import { PATHS, DASHBOARD_SEGMENTS } from "./paths";
 

@@ -9,7 +9,7 @@ import {
   File,
   Category,
   Config,
-} from "@/assets/icons";
+} from "@icons";
 
 import { PATHS } from "@/routes/paths";
 

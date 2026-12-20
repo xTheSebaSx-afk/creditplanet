@@ -13,6 +13,7 @@ const root = new URL('../src/',import.meta.url)
 registerHooks({
   resolve(spec,ctx,next) {
     if(spec.startsWith('@/')) spec=new URL(spec.slice(2),root).href
+    if(spec.startsWith('@pages/')) spec=new URL('pages/'+spec.slice(7),root).href
     if(spec.startsWith('dayjs/')) spec+='.js'
     if(spec.startsWith('.') || spec.startsWith(root.href)){
       const base=new URL(spec,ctx.parentURL).href
@@ -46,8 +47,8 @@ const tr=await import('@/utils/transaction')
 const {default:Context}=await import('@/contexts/auth/AuthContext')
 const {default:Provider}=await import('@/contexts/auth/AuthProvider')
 const {default:useAuth}=await import('@/contexts/auth/useAuth')
-const {default:Dashboard}=await import('@/pages/dashboard/DashboardPage')
-const capture=await import('@/pages/dashboard/components/BudgetSummary')
+const {default:Dashboard}=await import('@pages/dashboard/DashboardPage')
+const capture=await import('@pages/dashboard/components/BudgetSummary')
 const NativeDate=Date
 const instant=Date.parse('2026-12-15T17:00:00Z')
 globalThis.Date=class extends NativeDate {

@@ -1,5 +1,6 @@
-import { Check } from "@/assets/icons";
+import { Check } from "@icons";
 import { Button } from "@/components/ui";
+import { PATHS } from "@/routes/paths";
 
 function LandingHeader() {
   return (
@@ -14,7 +15,7 @@ function LandingHeader() {
         </p>
         <div className="flex items-center justify-start w-full gap-3 flex-wrap">
           <Button
-            to="/registro"
+            to={PATHS.register}
             className="px-7 py-3 text-white"
             variant="primary"
           >

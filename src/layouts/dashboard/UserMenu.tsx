@@ -1,4 +1,4 @@
-import { ArrowDown, Bell } from "@/assets/icons";
+import { ArrowDown, Bell } from "@icons";
 import type { User } from "@/types/user.types";
 
 type UserMenuProps = {

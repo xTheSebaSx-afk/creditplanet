@@ -1,6 +1,6 @@
 import { useEffect, useState, type SubmitEvent } from "react";
-import type { RegisterFormData } from "../../types/auth.types";
-import { Cake, Lock, Mail, People, User } from "@/assets/icons";
+import type { RegisterFormData } from "@/types/auth.types";
+import { Cake, Lock, Mail, People, User } from "@icons";
 import { Button, FormInput, FormSelect } from "@/components/ui";
 import { PATHS } from "@/routes/paths";
 import { Link, useNavigate } from "react-router-dom";

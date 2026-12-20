@@ -1,4 +1,4 @@
-import { Bank } from "@/assets/icons";
+import { Bank } from "@icons";
 import { Button } from "@/components/ui";
 
 import useAuth from "@/contexts/auth/useAuth";

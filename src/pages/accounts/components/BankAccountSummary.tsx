@@ -1,4 +1,4 @@
-import { Arrow, Bank, Card, Changes, Wallet } from "@/assets/icons/index";
+import { Arrow, Bank, Card, Changes, Wallet } from "@icons";
 import { Icon } from "@/components/ui";
 import { PATHS } from "@/routes/paths";
 import type { BankAccount } from "@/types/bank-account.types";

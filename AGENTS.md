@@ -46,7 +46,12 @@ Responsive and presentation fixes may be implemented when explicitly authorized.
 - Preserve the existing project architecture.
 - Avoid unnecessary abstractions.
 - Reuse existing components and utilities.
-- Use the existing @/ import alias.
+- Use `@icons` for shared SVG icon imports.
+- Use `@pages/*` for page imports across modules.
+- Use `@/*` for other cross-module imports.
+- Prefer relative imports within the same module.
+- Do not introduce new aliases unless necessary.
+- Keep import resolution consistent across TypeScript, Vite, and test environments.
 - Do not introduce dependencies without authorization.
 - Do not redesign the application unnecessarily.
 

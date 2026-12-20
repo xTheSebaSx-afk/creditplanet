@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import {
   Bank,
   Bar,
@@ -12,9 +11,10 @@ import {
   StatLine,
   User,
   Verify,
-} from "@/assets/icons";
+} from "@icons";
 import { Button } from "@/components/ui";
 import type { JSX } from "react";
+import { PATHS } from "@/routes/paths";
 
 const StatCard = ({
   icon,
@@ -39,17 +39,29 @@ const StatCard = ({
 const Stats = () => {
   const stats = [
     {
-      icon: <People className="size-10 md:size-12 m-5" color="var(--color-primary)" />,
+      icon: (
+        <People
+          className="size-10 md:size-12 m-5"
+          color="var(--color-primary)"
+        />
+      ),
       title: "10,000+",
       subtitle: "Usuarios felices",
     },
     {
-      icon: <Stat className="size-10 md:size-12 m-5" color="var(--color-primary)" />,
+      icon: (
+        <Stat className="size-10 md:size-12 m-5" color="var(--color-primary)" />
+      ),
       title: "1M+",
       subtitle: "Movimientos registrados",
     },
     {
-      icon: <Verify className="size-10 md:size-12 m-5" color="var(--color-primary)" />,
+      icon: (
+        <Verify
+          className="size-10 md:size-12 m-5"
+          color="var(--color-primary)"
+        />
+      ),
       title: "99.9%",
       subtitle: "Seguridad garantizada",
     },
@@ -167,7 +179,7 @@ const Promo = () => {
           mejores decisiones cada dia.
         </p>
         <span className="text-primary">
-          <Link to="/">Explorar todas las funciones</Link>
+          <a href="#functions">Explorar todas las funciones</a>
         </span>
       </div>
       <img
@@ -256,7 +268,7 @@ const Start = () => {
           finanzas
         </p>
       </div>
-      <Button variant="white" to="/registro">
+      <Button variant="white" to={PATHS.register}>
         Crear cuenta gratis
       </Button>
     </section>

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
-import { Logo, Menu as MenuIcon } from "@/assets/icons";
+import { Logo, Menu as MenuIcon } from "@icons";
 import { Button } from "@/components/ui";
 import { PATHS } from "@/routes/paths";
 

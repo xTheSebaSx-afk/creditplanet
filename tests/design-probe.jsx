@@ -1,8 +1,8 @@
 import React from 'react'
 import {createRoot} from 'react-dom/client'
-import {Bank} from '@/assets/icons'
+import {Bank} from '@icons'
 import {Icon} from '@/components/ui'
-import TransactionItem from '@/pages/dashboard/components/TransactionItem'
+import TransactionItem from '@pages/dashboard/components/TransactionItem'
 import {mockTransactions} from '@/mocks/transactions.mock'
 import {mockBankAccounts} from '@/mocks/bank-accounts.mock'
 const node=document.createElement('div')

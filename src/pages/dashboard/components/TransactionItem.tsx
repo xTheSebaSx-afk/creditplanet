@@ -4,7 +4,7 @@ import {
   Wallet,
   Changes,
   Bank,
-} from "@/assets/icons";
+} from "@icons";
 
 import { Icon } from "@/components/ui";
 

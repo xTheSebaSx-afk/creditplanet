@@ -1,4 +1,4 @@
-import { Logo } from "@/assets/icons";
+import { Logo } from "@icons";
 
 function LandingFooter() {
   return (

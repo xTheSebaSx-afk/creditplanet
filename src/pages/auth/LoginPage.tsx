@@ -1,5 +1,5 @@
 import { useEffect, useState, type SubmitEvent } from "react";
-import { Mail, Lock } from "@/assets/icons";
+import { Mail, Lock } from "@icons";
 import { Button, FormInput } from "@/components/ui";
 import { PATHS } from "@/routes/paths";
 import { Link, useNavigate } from "react-router-dom";

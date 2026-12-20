@@ -1,4 +1,4 @@
-import { Wallet } from "@/assets/icons";
+import { Wallet } from "@icons";
 import { Button, Icon } from "@/components/ui";
 
 type BankAccountsEmptyStateProps = {

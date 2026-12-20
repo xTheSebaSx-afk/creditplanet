@@ -13,6 +13,9 @@ const root = new URL('../src/',import.meta.url)
 registerHooks({
   resolve(spec,ctx,next) {
     if(spec.startsWith('@/')) spec=new URL(spec.slice(2),root).href
+    if(spec==='@icons') spec=new URL('assets/icons/index',root).href
+    else if(spec.startsWith('@icons/')) spec=new URL('assets/icons/'+spec.slice(7),root).href
+    else if(spec.startsWith('@pages/')) spec=new URL('pages/'+spec.slice(7),root).href
     if(spec.startsWith('dayjs/')) spec+='.js'
     if(spec.startsWith('.') || spec.startsWith(root.href)){
       const base=new URL(spec,ctx.parentURL).href
@@ -83,8 +86,8 @@ const {getFinancialDate}=await import('@/utils/date')
 const tr=await import('@/utils/transaction')
 const bank=await import('@/utils/bank-account')
 const {default:Provider}=await import('@/contexts/auth/AuthProvider')
-const {default:Dashboard}=await import('@/pages/dashboard/DashboardPage')
-const {default:Summary}=await import('@/pages/accounts/components/BankAccountSummary')
+const {default:Dashboard}=await import('@pages/dashboard/DashboardPage')
+const {default:Summary}=await import('@pages/accounts/components/BankAccountSummary')
 const NativeDate=Date,zone=process.env.TZ
 function restore(){
   globalThis.Date=NativeDate

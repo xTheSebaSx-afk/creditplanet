@@ -1,4 +1,4 @@
-import { Wallet } from "@/assets/icons";
+import { Wallet } from "@icons";
 import { Icon } from "@/components/ui";
 
 import type { Budget } from "@/types/budget.types";

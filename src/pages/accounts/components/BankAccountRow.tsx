@@ -1,4 +1,4 @@
-import { Bank } from "@/assets/icons";
+import { Bank } from "@icons";
 import { Icon } from "@/components/ui";
 import type { BankAccount } from "@/types/bank-account.types";
 import type { Transaction } from "@/types/transaction.types";
