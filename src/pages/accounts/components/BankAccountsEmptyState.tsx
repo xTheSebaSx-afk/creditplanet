@@ -7,12 +7,12 @@ type BankAccountsEmptyStateProps = {
 
 function BankAccountsEmptyState({ onAddAccount }: BankAccountsEmptyStateProps) {
   return (
-    <div className="border-2 border-[#eef1fb] w-full py-10 lg:px-0 px-2 rounded-2xl bg-white flex justify-center items-center flex-col text-center">
-      <Icon icon={Wallet} color="#71acfd" className="size-30 p-3" />
+    <div className="border-2 border-border w-full py-10 lg:px-0 px-2 rounded-2xl bg-surface flex justify-center items-center flex-col text-center">
+      <Icon icon={Wallet} className="size-30 p-3 text-blue-400" />
       <span className="font-semibold lg:text-3xl md:text-2xl text-xl my-2">
         Todavía no tienes cuentas bancarias
       </span>
-      <p className="text-[#4a5676] lg:w-[70%] lg:max-w-max max-w-120">
+      <p className="text-slate-600 lg:w-[70%] lg:max-w-max max-w-120">
         Agrega tu primera cuenta bancaria para comenzar a
         registrar tus movimientos y administrar tus finanzas personales.
       </p>

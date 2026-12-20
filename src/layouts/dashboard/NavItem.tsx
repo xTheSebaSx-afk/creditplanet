@@ -23,8 +23,8 @@ function NavItem({
 
           ${
             isActive
-              ? "bg-[#0759f0] text-white"
-              : "text-[#5c626b] hover:bg-[#BAD6FF]"
+              ? "bg-primary text-white"
+              : "text-slate-600 hover:bg-primary/15"
           }
         `
       }

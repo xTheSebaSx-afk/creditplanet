@@ -16,10 +16,10 @@ interface SummaryCardProps {
 }
 
 const VARIANTS: Record<SummaryCardVariant, string> = {
-  balance: "bg-[#eff3fc] border-[#dce6fc]",
-  income: "bg-[#edf9f3] border-[#c7e4db]",
-  expense: "bg-[#fde6e5] border-[#fbccc8]",
-  savings: "bg-[#edf7ff] border-[#cce7fc]",
+  balance: "bg-balance-soft border-balance-border",
+  income: "bg-income-soft border-income-border",
+  expense: "bg-expense-soft border-expense-border",
+  savings: "bg-net-soft border-net-border",
 };
 
 function SummaryCard({
@@ -31,10 +31,10 @@ function SummaryCard({
 }: SummaryCardProps) {
   const percentageColor =
     percentage === undefined || percentage === 0
-      ? "text-slate-500"
+      ? "text-muted"
       : percentage > 0
-        ? "text-green-600"
-        : "text-red-500";
+        ? "text-income"
+        : "text-expense";
 
   return (
     <li

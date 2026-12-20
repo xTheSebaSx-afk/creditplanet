@@ -36,28 +36,28 @@ const TRANSACTION_STYLES: Record<
   { color: string; text: string; background: string }
 > = {
   income: {
-    color: "#16a34a",
-    text: "text-green-600",
+    color: "var(--color-income)",
+    text: "text-income",
     background: "bg-green-50",
   },
   expense: {
-    color: "#ef4444",
-    text: "text-red-500",
+    color: "var(--color-expense)",
+    text: "text-expense",
     background: "bg-red-50",
   },
   transfer: {
-    color: "#0759F0",
-    text: "text-blue-600",
+    color: "var(--color-transfer)",
+    text: "text-transfer",
     background: "bg-blue-50",
   },
   deposit: {
-    color: "#0284c7",
-    text: "text-sky-600",
+    color: "var(--color-deposit)",
+    text: "text-deposit",
     background: "bg-sky-50",
   },
   withdrawal: {
-    color: "#64748b",
-    text: "text-slate-600",
+    color: "var(--color-withdrawal)",
+    text: "text-withdrawal",
     background: "bg-slate-100",
   },
 };
@@ -103,7 +103,7 @@ function TransactionItem({
           icon={TransactionIcon}
           className="size-5 md:size-6"
           color={styles.color}
-          containerClassName={styles.background}
+          backgroundClassName={styles.background}
         />
 
         <div className="min-w-0">
@@ -111,7 +111,7 @@ function TransactionItem({
             {transaction.description}
           </p>
 
-          <p className="text-xs text-[#86888e] truncate">
+          <p className="text-xs text-muted truncate">
             {accountName}
           </p>
         </div>
@@ -125,7 +125,7 @@ function TransactionItem({
             : `${transaction.amount.toFixed(2)} (sin moneda)`}
         </p>
 
-        <span className="text-xs text-[#86888e]">
+        <span className="text-xs text-muted">
           {TRANSACTION_LABELS[transaction.type]}
         </span>
       </div>

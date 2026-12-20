@@ -26,8 +26,11 @@ import useAuth from "@/contexts/auth/useAuth";
 import { getFinancialDate } from "@/utils/date";
 
 function DashboardPage() {
-  const DASHBOARD_YEAR = getFinancialDate().year();
-  const DASHBOARD_MONTH = getFinancialDate().month() + 1;
+
+  const financialDate = getFinancialDate();
+
+  const DASHBOARD_YEAR = financialDate.year();
+  const DASHBOARD_MONTH = financialDate.month() + 1;
   const DASHBOARD_CURRENCY: Currency = "PEN";
 
   const { user } = useAuth();
@@ -78,8 +81,8 @@ function DashboardPage() {
       >
         <h2 className="text-xl font-semibold">Resumen</h2>
 
-        <span className="text-sm text-slate-500">
-          {getFinancialDate().month() + 1}/{getFinancialDate().year()}
+        <span className="text-sm text-muted">
+          {DASHBOARD_MONTH}/{DASHBOARD_YEAR}
         </span>
       </div>
 

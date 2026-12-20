@@ -10,8 +10,8 @@ type BankAccountsTableProps = {
 function BankAccountsTable({ accounts, transactions }: BankAccountsTableProps) {
   return (
     <table className="w-full text-sm">
-      <thead className="bg-[#fbfcfe]">
-        <tr className="border-b border-[#e5e9f2] text-[#73788c]">
+      <thead className="bg-surface-soft">
+        <tr className="border-b border-border text-muted">
           <th className="px-4 py-4 text-left font-medium">Cuenta</th>
           <th className="px-4 py-4 text-left font-medium">Tipo</th>
           <th className="px-4 py-4 text-left font-medium">Saldo actual</th>

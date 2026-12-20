@@ -10,7 +10,7 @@ function UserMenu({ user }: UserMenuProps) {
     <div className="flex items-center gap-3 shrink-0">
       <Bell
         className="size-5 md:size-7"
-        color="#2057bb"
+        color="var(--color-primary)"
       />
 
       <img
@@ -27,7 +27,7 @@ function UserMenu({ user }: UserMenuProps) {
           {user.fullName}
         </span>
 
-        <p className="text-sm text-[#8f949f]">
+        <p className="text-sm text-muted">
           Miembro
         </p>
       </div>

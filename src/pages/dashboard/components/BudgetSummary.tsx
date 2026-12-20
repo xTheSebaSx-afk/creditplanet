@@ -15,7 +15,7 @@ function BudgetSummary({ budgets }: BudgetSummaryProps) {
   return (
     <section
       className="
-      bg-white border border-[#E4ECF8]
+      bg-surface border border-border
       shadow-sm rounded-3xl p-6
       min-w-0
     "
@@ -25,7 +25,7 @@ function BudgetSummary({ budgets }: BudgetSummaryProps) {
 
         <Link
           to={PATHS.dashboard.budgets}
-          className="text-[#437ffc] text-sm hover:underline"
+          className="text-primary text-sm hover:underline"
         >
           Ver todos
         </Link>
@@ -37,7 +37,7 @@ function BudgetSummary({ budgets }: BudgetSummaryProps) {
         ))}
 
         {budgetsToShow.length === 0 && (
-          <p className="text-sm text-slate-500 text-center py-6">
+          <p className="text-sm text-muted text-center py-6">
             No hay presupuestos registrados.
           </p>
         )}

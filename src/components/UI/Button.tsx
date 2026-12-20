@@ -32,17 +32,17 @@ type LinkButtonProps = BaseButtonProps &
 type ButtonProps = NativeButtonProps | LinkButtonProps;
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: "bg-[#2563EB] text-white",
+  primary: "bg-primary text-white",
 
   secondary:
-    "bg-transparent text-[#496dfc] outline outline-1 outline-[#99b1fd]",
+    "bg-transparent text-secondary outline outline-1 outline-secondary-border",
 
-  white: "text-[#2c5df4] bg-[#fdfdff]",
+  white: "text-accent bg-surface-soft",
 
-  danger: "bg-[#FF2D00] text-white outline",
+  danger: "bg-action-danger text-white outline",
 
   form:
-    "bg-[#edf4fc] text-[#2c5df4] hover:bg-[#2c5df4] hover:text-[#edf4fc]",
+    "bg-primary-soft text-accent hover:bg-accent hover:text-primary-soft",
 };
 
 function isLinkButton(

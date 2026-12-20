@@ -8,14 +8,14 @@ function LandingHeader() {
         <h1 className="text-wrap text-5xl md:text-6xl font-bold text-[#0c1b31] my-4 md:leading-16">
           Organiza tus finanzas de forma inteligente
         </h1>
-        <p className="text-wrap mb-5 text-[#2c3342 lg:w-[75%]">
+        <p className="text-wrap mb-5 text-slate-700 lg:w-[75%]">
           Controla tus gastos, presupuestos y cuentas bancarias desde un solo
           lugar. Toma mejores decisiones y alcanza tus metas financieras.
         </p>
         <div className="flex items-center justify-start w-full gap-3 flex-wrap">
           <Button
             to="/registro"
-            className="px-7 py-3 text-[#ffffff]"
+            className="px-7 py-3 text-white"
             variant="primary"
           >
             Comenzar Gratis

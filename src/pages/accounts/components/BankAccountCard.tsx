@@ -23,11 +23,11 @@ function BankAccountCard({ account, transactions }: BankAccountCardProps) {
   const lastTransaction = getRecentTransactions(accTransactions, 1)[0];
 
   return (
-    <div className="rounded-xl border border-[#e5e9f2] bg-white">
-      <div className="px-4 py-4 border-b border-[#e5e5e5]">
+    <div className="rounded-xl border border-border bg-surface">
+      <div className="px-4 py-4 border-b border-border">
         <div className="flex justify-between gap-2">
           <div className="flex items-center gap-1 mb-2 flex-1 min-w-0">
-            <Icon icon={Bank} color="#0759f0" className="size-5 shrink-0" />
+            <Icon icon={Bank} color="var(--color-primary)" className="size-5 shrink-0" />
             <p className="font-semibold wrap-anywhere">{account.name}</p>
           </div>
           <div className="shrink-0">
@@ -37,7 +37,7 @@ function BankAccountCard({ account, transactions }: BankAccountCardProps) {
               aria-label={`Acciones de ${account.name}`}
               className="
             flex size-10 items-center justify-center
-            rounded-lg border border-[#e5e9f2]
+            rounded-lg border border-border
             disabled:opacity-50
           "
             >
@@ -49,17 +49,19 @@ function BankAccountCard({ account, transactions }: BankAccountCardProps) {
           <p className="font-medium text-[clamp(1rem,8cqw,1.25rem)] wrap-anywhere">
             {formatCurrency(balance, account.currency)}
           </p>
-          <span className="text-xs text-[#73788c]">{account.currency}</span>
+          <span className="text-xs text-muted">{account.currency}</span>
         </div>
       </div>
       <div className="px-4 py-4">
         {lastTransaction ? (
           <div className="text-xs">
             <p>{formatDate(lastTransaction.date)}</p>
-            <p className="text-[#73788c] wrap-anywhere">{lastTransaction.description}</p>
+            <p className="text-muted wrap-anywhere">
+              {lastTransaction.description}
+            </p>
           </div>
         ) : (
-          <p className="text-xs text-[#73788c]">Sin movimientos</p>
+          <p className="text-xs text-muted">Sin movimientos</p>
         )}
       </div>
     </div>

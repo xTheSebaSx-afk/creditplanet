@@ -21,7 +21,7 @@ function RecentTransactions({
 
   return (
     <section className="
-      bg-white border border-[#E4ECF8]
+      bg-surface border border-border
       shadow-sm rounded-3xl p-6 min-w-0 md:h-full
     ">
       <div className="flex justify-between items-center gap-4">
@@ -31,13 +31,13 @@ function RecentTransactions({
 
         <Link
           to={PATHS.dashboard.transactions}
-          className="text-[#437ffc] text-sm hover:underline"
+          className="text-primary text-sm hover:underline"
         >
           Ver todos
         </Link>
       </div>
 
-      <div className="mt-3 divide-y divide-slate-100">
+      <div className="mt-3 divide-y divide-border">
         {recentTransactions.map((transaction) => (
           <TransactionItem
             key={transaction.id}
@@ -47,7 +47,7 @@ function RecentTransactions({
         ))}
 
         {recentTransactions.length === 0 && (
-          <p className="text-sm text-slate-500 text-center py-6">
+          <p className="text-sm text-muted text-center py-6">
             No hay movimientos registrados.
           </p>
         )}

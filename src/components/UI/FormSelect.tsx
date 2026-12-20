@@ -31,11 +31,11 @@ function FormSelect({
       <div
         className="
           flex items-center gap-3
-          border border-[#d3d7e0]
+          border border-input-border
           rounded-lg px-4 py-3
-          focus-within:border-[#2563EB]
+          focus-within:border-primary
           focus-within:ring-2
-          focus-within:ring-[#2563EB]/20
+          focus-within:ring-primary/20
           transition
         "
       >

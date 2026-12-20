@@ -1,12 +1,8 @@
 import { useEffect, useState, type SubmitEvent } from "react";
-import {
-  Mail,
-  Lock
-} from "@/assets/icons";
+import { Mail, Lock } from "@/assets/icons";
 import { Button, FormInput } from "@/components/ui";
 import { PATHS } from "@/routes/paths";
 import { Link, useNavigate } from "react-router-dom";
-
 
 const Form = () => {
   const [email, setEmail] = useState("");
@@ -37,12 +33,12 @@ const Form = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-[#fdfefe] p-2 shadow-lg flex flex-col items-center min-h-full max-h-max py-15 px-10 lg:w-2/3"
+      className="bg-surface p-2 shadow-lg flex flex-col items-center min-h-full max-h-max py-15 px-10 lg:w-2/3"
     >
       <h1 className="text-xl lg:text-2xl font-bold text-center">
         Bienvenido a CreditPlanet
       </h1>
-      <p className="text-[#78787e] mb-5 text-center">
+      <p className="text-muted mb-5 text-center">
         Inicia sesión para gestionar tus finanzas
       </p>
       <FormInput
@@ -51,7 +47,7 @@ const Form = () => {
         placeholder="tucorreo@gmail.com"
         name="email"
         id="email"
-        icon={<Mail className="size-7" color="#8e96a5" />}
+        icon={<Mail className="size-7" color="var(--color-muted)" />}
         onChange={(e) => setEmail(e.target.value)}
       />
       <FormInput
@@ -60,16 +56,16 @@ const Form = () => {
         placeholder="******"
         name="password"
         id="password"
-        icon={<Lock className="size-7" color="#8e96a5" />}
+        icon={<Lock className="size-7" color="var(--color-muted)" />}
         onChange={(e) => setPassword(e.target.value)}
       />
       <div className="flex items-center justify-between w-full my-2">
         <div className="flex items-center gap-2">
           <input type="checkbox" className="size-5" />{" "}
-          <p className="text-sm text-[#78787e]">Recuérdame</p>
+          <p className="text-sm text-muted">Recuérdame</p>
         </div>
         <div className="w-max">
-          <Link to="/forgot-password" className="text-sm text-[#286ef7] w-max">
+          <Link to="/forgot-password" className="text-sm text-primary w-max">
             ¿Olvidaste tu contraseña?
           </Link>
         </div>
@@ -79,13 +75,17 @@ const Form = () => {
       </Button>
       <p className="text-center text-sm mt-3">
         ¿Aún no tienes cuenta?
-        <Link to={PATHS.register} target="_blank" className="text-[#3c7af5] ml-1">
+        <Link
+          to={PATHS.register}
+          target="_blank"
+          className="text-primary ml-1"
+        >
           Regístrate
         </Link>
       </p>
       {errors.length > 0 && (
         <>
-          <p className="text-center text-sm mt-3 text-[#ff0000]">{errors}</p>
+          <p className="text-center text-sm mt-3 text-action-danger">{errors}</p>
         </>
       )}
     </form>
@@ -98,7 +98,7 @@ function LoginPage() {
   });
 
   return (
-    <main className="bg-[#edf4fc] h-screen flex items-center justify-center">
+    <main className="bg-primary-soft h-screen flex items-center justify-center">
       <img
         src="/promo.svg"
         alt="asd"

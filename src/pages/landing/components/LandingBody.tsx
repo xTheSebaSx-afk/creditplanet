@@ -39,24 +39,24 @@ const StatCard = ({
 const Stats = () => {
   const stats = [
     {
-      icon: <People className="size-10 md:size-12 m-5" color="#358dfc" />,
+      icon: <People className="size-10 md:size-12 m-5" color="var(--color-primary)" />,
       title: "10,000+",
       subtitle: "Usuarios felices",
     },
     {
-      icon: <Stat className="size-10 md:size-12 m-5" color="#358dfc" />,
+      icon: <Stat className="size-10 md:size-12 m-5" color="var(--color-primary)" />,
       title: "1M+",
       subtitle: "Movimientos registrados",
     },
     {
-      icon: <Verify className="size-10 md:size-12 m-5" color="#358dfc" />,
+      icon: <Verify className="size-10 md:size-12 m-5" color="var(--color-primary)" />,
       title: "99.9%",
       subtitle: "Seguridad garantizada",
     },
   ];
 
   return (
-    <section className="grid grid-cols-2 md:grid-cols-3 shadow-lg rounded-4xl bg-[#edf4fc] w-[95%] m-auto relative -top-12.5">
+    <section className="grid grid-cols-2 md:grid-cols-3 shadow-lg rounded-4xl bg-primary-soft w-[95%] m-auto relative -top-12.5">
       {stats.map((stat, index) => (
         <div
           className={index == 2 ? "col-span-2 md:col-span-1" : ""}
@@ -83,13 +83,13 @@ const DetailCard = ({
   subtitle: string;
 }) => {
   return (
-    <article className="flex flex-col items-center text-center md:flex-row md:text-left bg-white rounded-2xl py-3 px-4 gap-2">
-      <div className="rounded-2xl bg-[#edefff] flex items-center p-2 md:p-5">
+    <article className="flex flex-col items-center text-center md:flex-row md:text-left bg-surface rounded-2xl py-3 px-4 gap-2">
+      <div className="rounded-2xl bg-icon-background flex items-center p-2 md:p-5">
         {icon}
       </div>
       <div>
         <h3 className="text-[17px] font-semibold">{title}</h3>
-        <p className="text-[#707480] text-[13px]">{subtitle}</p>
+        <p className="text-muted text-[13px]">{subtitle}</p>
       </div>
     </article>
   );
@@ -139,7 +139,7 @@ const Details = () => {
         <h2 className="text-center font-bold text-[#000322]">
           Todo lo que necesitas para tus finanzas
         </h2>
-        <p className="text-center text-[#788397] font-semibold">
+        <p className="text-center text-muted font-semibold">
           Herramientas simples, poderosas y diseñadas para ti
         </p>
       </div>
@@ -166,7 +166,7 @@ const Promo = () => {
           Un dashboard intuitivo que te brinda la información clave para tomar
           mejores decisiones cada dia.
         </p>
-        <span className="text-[#004cff]">
+        <span className="text-primary">
           <Link to="/">Explorar todas las funciones</Link>
         </span>
       </div>
@@ -189,8 +189,8 @@ const StepCard = ({
   subtitle: string;
 }) => {
   return (
-    <li className="flex items-center gap-2 bg-[#edefff] md:bg-transparent">
-      <div className="rounded-full bg-[#edefff] flex items-center p-4">
+    <li className="flex items-center gap-2 bg-icon-background md:bg-transparent">
+      <div className="rounded-full bg-icon-background flex items-center p-4">
         {icon}
       </div>
       <div>

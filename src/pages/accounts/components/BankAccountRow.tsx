@@ -23,13 +23,13 @@ function BankAccountRow({ account, transactions }: BankAccountRowProps) {
   const lastTransaction = getRecentTransactions(accTransactions, 1)[0];
 
   return (
-    <tr className="border-b border-[#e5e9f2] last:border-0 hover:bg-[#eeeeee] transition-colors duration-150">
+    <tr className="border-b border-border last:border-0 hover:bg-header transition-colors duration-150">
       <td className="px-4 py-4">
         <div className="flex items-center gap-3">
-          <Icon icon={Bank} color="#0759f0" className="size-5 shrink-0" />
+          <Icon icon={Bank} color="var(--color-primary)" className="size-5 shrink-0" />
           <div>
             <p className="font-medium wrap-anywhere">{account.name}</p>
-            <p className="text-xs text-[#73788c]">{account.type}</p>
+            <p className="text-xs text-muted">{account.type}</p>
           </div>
         </div>
       </td>
@@ -51,10 +51,10 @@ function BankAccountRow({ account, transactions }: BankAccountRowProps) {
         {lastTransaction ? (
           <div className="text-xs">
             <p>{formatDate(lastTransaction.date)}</p>
-            <p className="text-[#73788c] wrap-anywhere">{lastTransaction.description}</p>
+            <p className="text-muted wrap-anywhere">{lastTransaction.description}</p>
           </div>
         ) : (
-          <p className="text-xs text-[#73788c]">Sin movimientos</p>
+          <p className="text-xs text-muted">Sin movimientos</p>
         )}
       </td>
       <td className="px-4 py-4">
@@ -64,7 +64,7 @@ function BankAccountRow({ account, transactions }: BankAccountRowProps) {
           aria-label={`Acciones de ${account.name}`}
           className="
             flex size-10 items-center justify-center
-            rounded-lg border border-[#e5e9f2]
+            rounded-lg border border-border
             disabled:opacity-50
           "
         >

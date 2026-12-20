@@ -42,19 +42,19 @@ const Form = () => {
   return (
     <form
       onSubmit={(e) => handleSubmit(e)}
-      className="bg-[#fdfefe] p-2 shadow-lg flex flex-col items-center min-h-full max-h-max py-7 px-10 lg:w-2/3"
+      className="bg-surface p-2 shadow-lg flex flex-col items-center min-h-full max-h-max py-7 px-10 lg:w-2/3"
     >
       <h1 className="text-xl lg:text-2xl font-bold text-center">
         Crea tu cuenta
       </h1>
-      <p className="text-[#78787e] mb-5 text-center">
+      <p className="text-muted mb-5 text-center">
         Empieza a administrar tus finanzas hoy mismo
       </p>
       <FormInput
         required
         label="Nombre completo"
         type="text"
-        icon={<User className="size-7" color="#8e96a5" />}
+        icon={<User className="size-7" color="var(--color-muted)" />}
         placeholder="Juan Pérez"
         name="fullName"
         autoComplete="name"
@@ -65,7 +65,7 @@ const Form = () => {
         required
         label="Fecha de nacimiento"
         type="date"
-        icon={<Cake className="size-7" color="#8e96a5" />}
+        icon={<Cake className="size-7" color="var(--color-muted)" />}
         placeholder="Selecciona tu fecha"
         name="birthDate"
         autoComplete="bday-day"
@@ -79,7 +79,7 @@ const Form = () => {
         placeholder="tucorreo@gmail.com"
         name="email"
         id="email"
-        icon={<Mail className="size-7" color="#8e96a5" />}
+        icon={<Mail className="size-7" color="var(--color-muted)" />}
         onChange={(e) => handleChange("email", e.target.value)}
       />
       <FormInput
@@ -89,7 +89,7 @@ const Form = () => {
         placeholder="******"
         name="password"
         id="password"
-        icon={<Lock className="size-7" color="#8e96a5" />}
+        icon={<Lock className="size-7" color="var(--color-muted)" />}
         onChange={(e) => handleChange("password", e.target.value)}
       />
       <FormInput
@@ -99,11 +99,11 @@ const Form = () => {
         placeholder="******"
         name="confirmPassword"
         id="confirmPassword"
-        icon={<Lock className="size-7" color="#8e96a5" />}
+        icon={<Lock className="size-7" color="var(--color-muted)" />}
         onChange={(e) => handleChange("confirmPassword", e.target.value)}
       />
       {formData.confirmPassword && passwordsMismatch && (
-        <p role="alert" className="text-red-500 text-sm mt-2">
+        <p role="alert" className="text-action-danger text-sm mt-2">
           Las contraseñas no coinciden.
         </p>
       )}
@@ -111,7 +111,7 @@ const Form = () => {
         label="Género"
         id="gender"
         name="gender"
-        icon={<People className="size-7" color="#8e96a5" />}
+        icon={<People className="size-7" color="var(--color-muted)" />}
         value={formData.gender}
         onChange={(e) =>
           handleChange("gender", e.target.value as RegisterFormData["gender"])
@@ -130,7 +130,7 @@ const Form = () => {
       </Button>
       <p className="text-center text-sm mt-3">
         ¿Ya tienes una cuenta?
-        <Link to={PATHS.login} target="_blank" className="text-[#3c7af5] ml-1">
+        <Link to={PATHS.login} target="_blank" className="text-primary ml-1">
           Inicia sesión
         </Link>
       </p>
@@ -144,7 +144,7 @@ function RegisterPage() {
   });
 
   return (
-    <main className="bg-[#edf4fc] py-5 flex items-center justify-center">
+    <main className="bg-primary-soft py-5 flex items-center justify-center">
       <img
         src="/promo.svg"
         alt="asd"

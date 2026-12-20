@@ -30,7 +30,7 @@ function AccountsPage() {
 
   return (
     <>
-      <div className="w-full flex justify-between mb-6">
+      <div className="w-full flex justify-between items-center mb-4">
         <h2 className="text-xl">Cuentas</h2>
         {userAccounts.length > 0 && (
           <Button variant="primary" onClick={handleAddAccount}>
@@ -45,7 +45,7 @@ function AccountsPage() {
             accounts={userAccounts}
             transactions={userTransactions}
           />
-          <div className="w-full overflow-x-auto rounded-xl border border-[#e5e9f2] my-5 hidden xl:block">
+          <div className="w-full overflow-x-auto rounded-xl border border-border my-5 hidden xl:block">
             <BankAccountsTable
               accounts={userAccounts}
               transactions={userTransactions}

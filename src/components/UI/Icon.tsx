@@ -1,15 +1,14 @@
-
 import type { ComponentType, SVGProps } from "react";
 
 interface IconProps extends SVGProps<SVGSVGElement> {
   icon: ComponentType<SVGProps<SVGSVGElement>>;
-  containerClassName?: string;
+  backgroundClassName?: string;
 }
 
 function Icon({
   icon: IconComponent,
   className = "",
-  containerClassName = "",
+  backgroundClassName = "bg-icon-background",
   color = "currentColor",
   ...props
 }: IconProps) {
@@ -17,17 +16,13 @@ function Icon({
     <div className="mr-2">
       <div
         className={`
-          rounded-full bg-[#edefff]
+          rounded-full
           flex items-center justify-center
           shrink-0 p-2
-          ${containerClassName}
+          ${backgroundClassName}
         `}
       >
-        <IconComponent
-          {...props}
-          className={className}
-          color={color}
-        />
+        <IconComponent {...props} className={className} color={color} />
       </div>
     </div>
   );

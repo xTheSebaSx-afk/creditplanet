@@ -15,7 +15,7 @@ function DashboardLayout() {
           flex flex-1 flex-col
           min-h-0 min-w-0
           overflow-hidden
-          bg-[#f0f5fd]
+          bg-background
           md:flex-row
         "
       >
@@ -26,7 +26,7 @@ function DashboardLayout() {
             flex-1
             min-h-0 min-w-0
             overflow-y-auto
-            bg-[#f5f8fd]
+          bg-background
             p-4 md:p-6
           "
         >

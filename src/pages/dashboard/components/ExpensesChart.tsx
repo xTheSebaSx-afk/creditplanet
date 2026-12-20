@@ -42,8 +42,8 @@ export default function ExpensesChart({ data, currency="PEN" }: ExpensesChartPro
     return (
       <article
         className="
-      bg-white rounded-3xl shadow-sm
-      border border-[#E4ECF8] p-6
+      bg-surface rounded-3xl shadow-sm
+      border border-border p-6
     "
       >
         <h3 className="font-semibold text-slate-800">Gastos por categoría</h3>
@@ -54,14 +54,14 @@ export default function ExpensesChart({ data, currency="PEN" }: ExpensesChartPro
         justify-center min-h-56
       "
         >
-          <p className="text-slate-500 text-sm">No hay gastos registrados.</p>
+          <p className="text-muted text-sm">No hay gastos registrados.</p>
         </div>
       </article>
     );
   }
 
   return (
-    <article className="bg-white rounded-3xl shadow-md border border-[#E4ECF8] p-6 h-full">
+    <article className="bg-surface rounded-3xl shadow-md border border-border p-6 h-full">
       <h3 className="text-lg font-semibold text-slate-800 mb-6">
         Gastos por categoría
       </h3>
@@ -92,7 +92,7 @@ export default function ExpensesChart({ data, currency="PEN" }: ExpensesChartPro
           </ResponsiveContainer>
 
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <span className="text-xs text-slate-500">Total</span>
+            <span className="text-xs text-muted">Total</span>
 
             <span className="text-sm font-bold text-slate-800">
               {formatCurrency(total, currency)}
@@ -118,7 +118,7 @@ export default function ExpensesChart({ data, currency="PEN" }: ExpensesChartPro
                     <p className="font-semibold">
                       {formatCurrency(item.amount, currency)}
                     </p>
-                    <span className="text-sm text-slate-500">
+                    <span className="text-sm text-muted">
                       {percentage.toFixed(1)}%
                     </span>
                   </div>

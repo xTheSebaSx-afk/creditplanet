@@ -7,7 +7,7 @@ function DashboardNav() {
     <nav
       aria-label="Navegación principal"
       className="
-        bg-[#eff2fb]
+        bg-header
         min-w-0
         shrink-0
 
@@ -23,7 +23,7 @@ function DashboardNav() {
         md:border-b-0
         md:border-r
 
-        border-[#e6edfa]
+        border-border
       "
     >
       <ul

@@ -18,8 +18,8 @@ function DashboardHeader({ user }: DashboardHeaderProps) {
         flex items-center justify-between gap-4
         h-20 w-full shrink-0
         px-4
-        border-b-2 border-[#dee6f6]
-        bg-[#eff2fb]
+        border-b-2 border-border
+        bg-header
       "
     >
       <Link

@@ -7,8 +7,8 @@ import { PATHS } from "@/routes/paths";
 const Menu = () => {
   return (
     <>
-      <ul className="flex flex-col gap-2 px-5 py-4 bg-white rounded-lg shadow-lg absolute top-15 right-5 md:hidden">
-        <li className="text-[#1236c4] hover:underline decoration-[#6d88f3] underline-offset-4">
+      <ul className="flex flex-col gap-2 px-5 py-4 bg-surface rounded-lg shadow-lg absolute top-15 right-5 md:hidden">
+        <li className="text-primary hover:underline decoration-primary underline-offset-4">
           <Link to={PATHS.home}>Inicio</Link>
         </li>
         <li className="hover:underline underline-offset-4 decoration-[#c2c6cc]">
@@ -43,7 +43,7 @@ function LandingNav() {
         </li>
         <li className="grow mx-auto max-w-130">
           <ul className="md:flex justify-around font-semibold hidden">
-            <li className="text-[#1236c4] hover:underline decoration-[#6d88f3] underline-offset-4">
+            <li className="text-primary hover:underline decoration-primary underline-offset-4">
               <Link to={PATHS.home}>Inicio</Link>
             </li>
             <li className="hover:underline underline-offset-4 decoration-[#c2c6cc]">
