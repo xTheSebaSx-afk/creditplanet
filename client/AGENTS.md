@@ -12,7 +12,7 @@ Frontend:
 - Axios
 - Day.js
 
-Future backend:
+Backend:
 - Java Spring Boot
 - MongoDB
 
