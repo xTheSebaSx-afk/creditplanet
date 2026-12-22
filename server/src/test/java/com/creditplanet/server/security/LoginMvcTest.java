@@ -274,4 +274,123 @@ class LoginMvcTest {
     mvc.perform(get(CSRF).session(b.session())).andExpect(status().isOk())
         .andExpect(request().attribute("observedIdentity", OTHER));
   }
+
+  private static final String LOGOUT = "/api/auth/logout";
+  private static final String ME = "/api/auth/me";
+
+  private Ticket loginWithInitialTicket() throws Exception {
+    var initial = ticket();
+    success(initial, EMAIL);
+    return initial;
+  }
+
+  private Ticket authenticatedTicket() throws Exception {
+    return ticket(loginWithInitialTicket().session());
+  }
+
+  private void profile(MockHttpSession session) throws Exception {
+    mvc.perform(get(ME).session(session)).andExpect(status().isOk())
+        .andExpect(jsonPath("$.email").value(EMAIL));
+  }
+
+  private ResultActions logout(Ticket t) throws Exception {
+    return mvc.perform(post(LOGOUT).session(t.session()).header(t.header(), t.value()));
+  }
+
+  @Test void out01() throws Exception {
+    profile(loginWithInitialTicket().session());
+  }
+
+  @Test void out02() throws Exception {
+    var session = authenticatedTicket().session();
+    mvc.perform(post(LOGOUT).session(session)).andExpect(status().isForbidden());
+    profile(session);
+  }
+
+  @Test void out03() throws Exception {
+    var t = authenticatedTicket();
+    logout(new Ticket(t.session(), t.header(), "invalid")).andExpect(status().isForbidden());
+    profile(t.session());
+  }
+
+  @Test void out04() throws Exception {
+    var initial = loginWithInitialTicket();
+    logout(initial).andExpect(status().isForbidden());
+    profile(initial.session());
+  }
+
+  @Test void out05(@Autowired org.springframework.security.web.SecurityFilterChain chain) throws Exception {
+    var filters = chain.getFilters().stream().map(f -> f.getClass().getSimpleName()).toList();
+    int csrf = filters.indexOf("CsrfFilter");
+    int exit = filters.indexOf("LogoutFilter");
+    assertTrue(csrf >= 0 && csrf < exit && exit < filters.indexOf("AuthorizationFilter"));
+    logout(authenticatedTicket()).andExpect(status().isNoContent());
+  }
+
+  @Test void out06() throws Exception {
+    var result = logout(authenticatedTicket()).andExpect(status().isNoContent())
+        .andExpect(content().bytes(new byte[0])).andExpect(header().doesNotExist("Location"))
+        .andReturn();
+    assertNull(result.getResponse().getRedirectedUrl());
+  }
+
+  @Test void out07() throws Exception {
+    var t = authenticatedTicket();
+    assertFalse(t.session().isInvalid());
+    logout(t).andExpect(status().isNoContent());
+    assertTrue(t.session().isInvalid());
+  }
+
+  @Test void out08() throws Exception {
+    var t = authenticatedTicket();
+    var saved = (SecurityContext) t.session().getAttribute(KEY);
+    checkAuth(saved.getAuthentication(), EMAIL);
+    logout(t).andExpect(status().isNoContent());
+    assertNull(saved.getAuthentication());
+  }
+
+  @Test void out09() throws Exception {
+    var t = authenticatedTicket();
+    logout(t).andExpect(status().isNoContent());
+    assertTrue(t.session().isInvalid());
+    mvc.perform(get(ME)).andExpect(status().isUnauthorized());
+  }
+
+  @Test void out10() throws Exception {
+    var t = authenticatedTicket();
+    logout(t).andExpect(status().isNoContent());
+    var next = ticket();
+    logout(new Ticket(next.session(), t.header(), t.value())).andExpect(status().isForbidden());
+  }
+
+  @Test void out11() throws Exception {
+    var initial = loginWithInitialTicket();
+    profile(initial.session());
+    var renewed = ticket(initial.session());
+    logout(renewed).andExpect(status().isNoContent());
+    assertTrue(renewed.session().isInvalid());
+    mvc.perform(get(ME)).andExpect(status().isUnauthorized());
+    var next = ticket();
+    success(next, EMAIL);
+    profile(next.session());
+  }
+
+  @Test void out12() throws Exception {
+    var t = authenticatedTicket();
+    mvc.perform(get(LOGOUT).session(t.session())).andExpect(status().isForbidden());
+    profile(t.session());
+  }
+
+  @Test void out13() throws Exception {
+    var first = authenticatedTicket();
+    var second = authenticatedTicket();
+    logout(first).andExpect(status().isNoContent());
+    assertTrue(first.session().isInvalid());
+    profile(second.session());
+  }
+
+  @Test void out14() throws Exception {
+    mvc.perform(get(ME)).andExpect(status().isUnauthorized());
+    verifyNoInteractions(repo);
+  }
 }
