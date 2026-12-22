@@ -63,4 +63,10 @@ public class AuthController {
     return ResponseEntity.ok(user);
   }
 
+  @GetMapping("/me")
+  public ResponseEntity<UserResponse> me(Authentication authentication){
+    UserResponse user = authService.getAuthenticatedUser(authentication);
+    return ResponseEntity.ok(user);
+  }
+
 }
