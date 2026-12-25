@@ -31,13 +31,15 @@ import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.security.web.util.matcher.AnyRequestMatcher;
 import org.springframework.security.web.util.matcher.RequestMatcher;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 @Configuration
 public class SecurityConfig {
 
   @Bean
   public SecurityFilterChain securityFilterChain(HttpSecurity http, SecurityContextRepository securityContextRepository,
-      CsrfTokenRepository csrfTokenRepository, AuthenticationEntryPoint unauthorizedEntryPoint) throws Exception {
+      CsrfTokenRepository csrfTokenRepository, AuthenticationEntryPoint unauthorizedEntryPoint,
+      UrlBasedCorsConfigurationSource corsConfiguration) throws Exception {
 
     http.authorizeHttpRequests(auth -> auth
         .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll()
@@ -46,6 +48,7 @@ public class SecurityConfig {
         .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
         .anyRequest().denyAll());
 
+    http.cors((cors) -> cors.configurationSource(corsConfiguration));
     http.securityContext((context) -> context.securityContextRepository(securityContextRepository));
     http.csrf(context -> context.csrfTokenRepository(csrfTokenRepository));
 

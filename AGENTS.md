@@ -68,3 +68,20 @@ updates may be implemented when explicitly authorized.
 - Report commands, evidence, affected files and limitations.
 
 Provide Markdown and JSON reports for formal testing phases.
+
+## Report organization
+
+- Store all reports in the corresponding module under
+  `client/reports/<subphase>/` or `server/reports/<subphase>/`.
+- Give each subphase its own folder named only with its numeric
+  identifier, including the separating dots (for example, `3.1.7.5`).
+- Keep Markdown, JSON and all other evidence for the subphase
+  together in that folder. Never write reports directly in `reports/`.
+- When validating multiple subphases together, use a single folder
+  named with the numeric identifier of the main validation phase.
+  Document all covered subphases in the reports.
+- Avoid duplicate reports and keep both modules' `reports/`
+  directories excluded from version control.
+- Keep reusable test source files in their respective source tree
+  locations, separate from generated reports and evidence.
+- At completion, provide the exact paths of all generated reports.
