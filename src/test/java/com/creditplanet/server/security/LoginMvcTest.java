@@ -44,7 +44,7 @@ class LoginMvcTest {
   @Configuration
   @EnableWebMvc
   @EnableWebSecurity
-  @Import({SecurityConfig.class, PasswordConfig.class, CreditPlanetUserDetailsService.class,
+  @Import({SecurityConfig.class, CorsConfig.class, PasswordConfig.class, CreditPlanetUserDetailsService.class,
       AuthService.class, AuthController.class, GlobalExceptionHandler.class})
   static class Web implements WebMvcConfigurer {
     @Override public void addInterceptors(InterceptorRegistry registry) {

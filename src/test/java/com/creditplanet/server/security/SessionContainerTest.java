@@ -27,6 +27,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 import com.creditplanet.server.config.PasswordConfig;
 import com.creditplanet.server.config.SecurityConfig;
+import com.creditplanet.server.config.CorsConfig;
 import com.creditplanet.server.controller.AuthController;
 import com.creditplanet.server.exception.GlobalExceptionHandler;
 import com.creditplanet.server.model.Gender;
@@ -47,7 +48,7 @@ class SessionContainerTest {
       "org.springframework.boot.data.mongodb.autoconfigure.DataMongoRepositoriesAutoConfiguration",
       "org.springframework.boot.data.mongodb.autoconfigure.DataMongoReactiveRepositoriesAutoConfiguration"
   })
-  @Import({SecurityConfig.class, PasswordConfig.class, CreditPlanetUserDetailsService.class,
+  @Import({SecurityConfig.class, CorsConfig.class, PasswordConfig.class, CreditPlanetUserDetailsService.class,
       AuthService.class, AuthController.class, GlobalExceptionHandler.class})
   static class Web {
     @Bean SessionEvents events() { return new SessionEvents(); }

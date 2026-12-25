@@ -21,6 +21,7 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import tools.jackson.databind.json.JsonMapper;
 
 import com.creditplanet.server.config.SecurityConfig;
+import com.creditplanet.server.config.CorsConfig;
 import com.creditplanet.server.exception.GlobalExceptionHandler;
 import com.creditplanet.server.service.AuthService;
 
@@ -29,7 +30,7 @@ public abstract class RegistrationMvcSupport {
   @Configuration
   @EnableWebMvc
   @EnableWebSecurity
-  @Import({SecurityConfig.class, AuthController.class, GlobalExceptionHandler.class,
+  @Import({SecurityConfig.class, CorsConfig.class, AuthController.class, GlobalExceptionHandler.class,
       com.creditplanet.server.config.PasswordConfig.class,
       com.creditplanet.server.security.CreditPlanetUserDetailsService.class})
   static class WebConfig {}
