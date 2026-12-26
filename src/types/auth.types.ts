@@ -1,13 +1,19 @@
+import type { Gender } from "./user.types";
 
-import type { Gender, User } from "./user.types";
-
-export interface RegisterFormData extends Omit<User, "gender"|"userId"> {
+export interface RegisterFormData extends Omit<RegisterRequest, "gender"> {
   gender: Gender | "";
-  password: string;
   confirmPassword: string;
 }
 
-export interface LoginFormData {
+export interface RegisterRequest {
+  fullName: string;
+  birthDate: string;
+  email: string;
+  gender: Gender | null;
+  password: string;
+}
+
+export interface LoginRequest {
   email: string;
   password: string;
 }

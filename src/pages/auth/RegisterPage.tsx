@@ -117,13 +117,13 @@ const Form = () => {
           handleChange("gender", e.target.value as RegisterFormData["gender"])
         }
       >
-        <option value="" disabled>
+        <option value="">
           Selecciona tu género
         </option>
 
-        <option value="male">Masculino</option>
-        <option value="female">Femenino</option>
-        <option value="other">Otro</option>
+        <option value="MALE">Masculino</option>
+        <option value="FEMALE">Femenino</option>
+        <option value="OTHER">Otro</option>
       </FormSelect>
       <Button variant="form" type="submit" className="mt-5 w-full" disabled={passwordsMismatch}>
         Crear cuenta
