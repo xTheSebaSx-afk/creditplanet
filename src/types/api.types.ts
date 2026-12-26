@@ -12,5 +12,9 @@ export interface ApiErrorResponse {
   errors?: Record<string, string[]>;
 }
 
-type ApiErrorCode = 
-  "VALIDATION_ERROR" | "INVALID_REQUEST_BODY" | "INVALID_CREDENTIALS" | "REGISTRATION_CONFLICT" | "INTERNAL_ERROR"
+type ApiErrorCode =
+  "VALIDATION_ERROR" |
+  "INVALID_REQUEST_BODY" |
+  "INVALID_CREDENTIALS" | 
+  "REGISTRATION_CONFLICT" | 
+  "INTERNAL_ERROR"
