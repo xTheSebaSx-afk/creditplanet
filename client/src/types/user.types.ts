@@ -1,10 +1,11 @@
 
-export type Gender = "male" | "female" | "other";
+export type Gender = "MALE" | "FEMALE" | "OTHER";
 
 export interface User {
   fullName: string;
   birthDate: string;
   email: string;
-  gender?: Gender;
-  userId: number
+  gender: Gender | null;
+  userId: string;
+  createdAt: string;
 }

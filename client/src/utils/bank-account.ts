@@ -83,7 +83,7 @@ export function getBalancesByCurrency(
 
 export function getUserBankAccounts(
   accounts: readonly BankAccount[],
-  userId: number,
+  userId: string,
 ): BankAccount[] {
   return accounts.filter((account) => account.userId === userId);
 }
